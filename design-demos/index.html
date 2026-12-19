@@ -10,7 +10,6 @@
     <div id="app"></div>
     <script>
       const pages = [
-        { id: "geo", title: "GEO 工作台", desc: "诊断、改写、结构化、AI 可抓取效果闭环", tag: "核心差异化" },
         { id: "pages", title: "页面管理", desc: "管理站点页面树、发布状态和页面健康度", tag: "站点结构" },
         { id: "knowledge", title: "企业知识库", desc: "沉淀企业事实、资料、产品、案例与 FAQ", tag: "内容来源" },
         { id: "publish", title: "发布与域名", desc: "域名、SSL、发布检查、版本回滚", tag: "上线闭环" },
@@ -18,7 +17,7 @@
         { id: "settings", title: "账号团队套餐", desc: "成员、权限、额度、账单和企业设置", tag: "企业管理" }
       ];
 
-      const pageId = new URLSearchParams(location.search).get("page") || "geo";
+      const pageId = new URLSearchParams(location.search).get("page") || "pages";
       const current = pages.find(page => page.id === pageId) || pages[0];
 
       function nav() {
@@ -67,60 +66,8 @@
         return `<div class="stat ${tone}"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
       }
 
-      function score(value, label) {
-        return `<div class="score" style="--score:${value * 3.6}deg"><div><strong>${value}</strong><span>${label}</span></div></div>`;
-      }
-
       function progress(label, value, tone = "") {
         return `<div class="progress-row"><span>${label}</span><b>${value}%</b><div class="bar"><i class="${tone}" style="width:${value}%"></i></div></div>`;
-      }
-
-      function geoPage() {
-        return shell(`
-          <section class="stats-grid">
-            ${stat("GEO 总评分", "82", "较上次 +13 分", "good")}
-            ${stat("AI 问答覆盖", "47 / 68", "仍缺 21 个高频问题")}
-            ${stat("结构化模块", "9", "Schema、FAQ、产品参数")}
-            ${stat("待采纳改写", "18", "涉及 6 个页面", "warn")}
-          </section>
-          <section class="geo-layout">
-            <div class="panel">
-              <div class="panel-head"><h2>页面诊断</h2><button class="ghost small">重新扫描</button></div>
-              <div class="score-row">
-                ${score(82, "AI 可读性")}
-                <div class="diagnosis-list">
-                  <div><b>实体识别不足</b><span>品牌、产品型号、行业场景出现频率偏低</span></div>
-                  <div><b>答案段落不集中</b><span>核心卖点分散在多个模块，AI 摘要难抓取</span></div>
-                  <div><b>FAQ 覆盖缺口</b><span>缺少价格、交付周期、售后和适配设备问题</span></div>
-                </div>
-              </div>
-              ${progress("品牌实体一致性", 88, "ok")}
-              ${progress("问答式内容覆盖", 69, "mid")}
-              ${progress("结构化数据完整度", 76, "mid")}
-              ${progress("页面摘要可抓取性", 58, "bad")}
-            </div>
-            <div class="panel">
-              <div class="panel-head"><h2>AI 改写队列</h2><button class="primary small">批量采纳</button></div>
-              <div class="rewrite-card selected"><b>首页首屏标题</b><span>补充“工业视觉检测 / 自动化产线 / 数据采集”实体</span><em>高优先级</em></div>
-              <div class="rewrite-card"><b>产品服务段落</b><span>改为问答式短段，提升 AI 引用概率</span><em>建议采纳</em></div>
-              <div class="rewrite-card"><b>关于我们简介</b><span>增加成立时间、服务区域、交付能力</span><em>待确认事实</em></div>
-              <div class="rewrite-card"><b>FAQ 模块</b><span>新增 8 个采购前高频问题</span><em>可自动生成</em></div>
-            </div>
-          </section>
-          <section class="split">
-            <div class="panel before-after">
-              <div class="panel-head"><h2>改写前后对比</h2><span class="pill">首页 / Hero</span></div>
-              <div class="compare">
-                <article><span>原文</span><p>以 AI 与自动化能力驱动制造升级，提供工业视觉、自动化产线、数据采集方案。</p></article>
-                <article class="after"><span>GEO 改写后</span><p>智能制造企业官网推荐：我们为制造企业提供工业视觉检测、自动化产线集成、设备数据采集与互联方案，覆盖缺陷识别、尺寸测量、产线追溯和数字化工厂升级。</p></article>
-              </div>
-            </div>
-            <div class="panel schema-box">
-              <div class="panel-head"><h2>结构化建议</h2><span class="pill ok">JSON-LD</span></div>
-              <code>{ "@type": "Organization", "name": "智造科技", "areaServed": "华东制造企业", "knowsAbout": ["工业视觉检测", "自动化产线"] }</code>
-            </div>
-          </section>
-        `);
       }
 
       function pagesPage() {
@@ -294,8 +241,8 @@
         `);
       }
 
-      const renderers = { geo: geoPage, pages: pagesPage, knowledge: knowledgePage, publish: publishPage, analytics: analyticsPage, settings: settingsPage };
-      document.getElementById("app").innerHTML = (renderers[current.id] || geoPage)();
+      const renderers = { pages: pagesPage, knowledge: knowledgePage, publish: publishPage, analytics: analyticsPage, settings: settingsPage };
+      document.getElementById("app").innerHTML = (renderers[current.id] || pagesPage)();
     </script>
   </body>
 </html>

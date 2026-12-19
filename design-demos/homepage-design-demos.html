@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>360智网首页设计 Demo</title>
+    <style>
+      :root {
+        --ink: #101828;
+        --muted: #667085;
+        --line: #d9e2ef;
+        --blue: #2563eb;
+        --cyan: #0891b2;
+        --green: #17a56b;
+        --amber: #d89000;
+        --red: #d92d20;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #eef3f9;
+        font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: 0;
+      }
+      button { font: inherit; cursor: pointer; }
+      img { max-width: 100%; display: block; }
+
+      .demo-switcher {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 28px;
+        border-bottom: 1px solid rgba(148, 163, 184, .28);
+        background: rgba(248, 251, 255, .86);
+        backdrop-filter: blur(20px);
+      }
+      .switcher-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 220px;
+      }
+      .switcher-brand img {
+        width: 118px;
+        height: 36px;
+        object-fit: cover;
+        object-position: left center;
+      }
+      .switcher-brand span {
+        color: #475467;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .switcher-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .switcher-tabs a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 13px;
+        border: 1px solid rgba(148, 163, 184, .35);
+        border-radius: 999px;
+        color: #344054;
+        background: white;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 900;
+      }
+      .switcher-tabs a:hover {
+        color: var(--blue);
+        border-color: rgba(37, 99, 235, .35);
+      }
+
+      .demo-section {
+        padding: 34px;
+        scroll-margin-top: 92px;
+      }
+      .demo-canvas {
+        width: min(1320px, 100%);
+        min-width: 0;
+        min-height: 860px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 26px;
+        box-shadow: 0 32px 70px rgba(16, 24, 40, .16);
+      }
+      .demo-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 68px;
+        padding: 0 24px;
+      }
+      .demo-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 160px;
+      }
+      .demo-logo img {
+        width: 122px;
+        height: 38px;
+        object-fit: cover;
+        object-position: left center;
+      }
+      .demo-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 999px;
+      }
+      .demo-nav span {
+        min-height: 32px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .demo-user {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .pill, .chip {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        min-height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .primary, .ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 900;
+      }
+      .ghost { border: 1px solid currentColor; background: transparent; }
+      .section-kicker {
+        display: block;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin: 0; }
+      h1 {
+        max-width: 720px;
+        font-size: clamp(34px, 5vw, 64px);
+        line-height: .98;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+      h1 .line {
+        display: block;
+      }
+      h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      p {
+        color: inherit;
+        line-height: 1.7;
+      }
+
+      /* Demo A */
+      .obsidian {
+        color: #ecfeff;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(255,255,255,.05) 1px, transparent 1px),
+          linear-gradient(135deg, #050607 0%, #0b1310 48%, #071018 100%);
+        background-size: 42px 42px, 42px 42px, 100% 100%;
+      }
+      .obsidian .demo-topbar {
+        border-bottom: 1px solid rgba(148, 163, 184, .18);
+      }
+      .obsidian .demo-nav {
+        border: 1px solid rgba(148, 163, 184, .18);
+        background: rgba(255, 255, 255, .05);
+      }
+      .obsidian .demo-nav span {
+        color: #b9c7d6;
+      }
+      .obsidian .demo-nav span:first-child {
+        color: #071018;
+        background: #d6ff42;
+      }
+      .obsidian .demo-user {
+        color: #d6ff42;
+        border: 1px solid rgba(214, 255, 66, .35);
+        background: rgba(214, 255, 66, .08);
+      }
+      .obsidian-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 370px;
+        gap: 22px;
+        align-items: start;
+        padding: 28px;
+      }
+      .obsidian-hero {
+        display: grid;
+        grid-template-columns: minmax(0, .95fr) minmax(360px, .7fr);
+        gap: 22px;
+        min-height: 390px;
+      }
+      .obsidian-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        padding: 26px;
+        border: 1px solid rgba(214, 255, 66, .22);
+        background:
+          linear-gradient(135deg, rgba(214, 255, 66, .09), transparent 38%),
+          rgba(2, 8, 12, .72);
+      }
+      .obsidian-copy .section-kicker {
+        color: #d6ff42;
+      }
+      .obsidian-copy h1 {
+        margin-top: 14px;
+      }
+      .obsidian-copy p {
+        max-width: 680px;
+        margin-top: 18px;
+        color: #a9b9c8;
+        font-size: 15px;
+      }
+      .obsidian .primary {
+        color: #06100d;
+        background: #d6ff42;
+        box-shadow: 0 18px 38px rgba(214, 255, 66, .18);
+      }
+      .obsidian .ghost {
+        color: #7ee9d1;
+        border-color: rgba(126, 233, 209, .35);
+      }
+      .signal-board {
+        display: grid;
+        gap: 12px;
+        align-content: stretch;
+      }
+      .signal-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 120px;
+        padding: 17px;
+        border: 1px solid rgba(148, 163, 184, .2);
+        background: rgba(255, 255, 255, .055);
+      }
+      .signal-card:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 5px;
+        background: var(--accent);
+      }
+      .signal-card span, .signal-card small {
+        display: block;
+        color: #91a3b7;
+        font-size: 12px;
+      }
+      .signal-card strong {
+        display: block;
+        margin: 12px 0 7px;
+        color: white;
+        font-size: 32px;
+        line-height: 1;
+      }
+      .reactor {
+        position: relative;
+        min-height: 390px;
+        border: 1px solid rgba(126, 233, 209, .18);
+        background:
+          linear-gradient(135deg, rgba(8, 145, 178, .08), transparent 45%),
+          rgba(0, 0, 0, .22);
+      }
+      .reactor-ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 280px;
+        height: 280px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #071018 0 38%, transparent 39%),
+          conic-gradient(#d6ff42 0 34%, #0891b2 34% 61%, #d89000 61% 78%, #26313c 78% 100%);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 50px rgba(8, 145, 178, .16);
+      }
+      .reactor-ring:after {
+        content: "AI SITE";
+        position: absolute;
+        inset: 64px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 50%;
+        color: #d6ff42;
+        font-size: 26px;
+        font-weight: 1000;
+        letter-spacing: .04em;
+      }
+      .reactor-node {
+        position: absolute;
+        width: 132px;
+        padding: 10px;
+        border: 1px solid rgba(255,255,255,.16);
+        background: rgba(5, 10, 14, .82);
+        color: #eaf7ff;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .reactor-node small {
+        display: block;
+        margin-top: 5px;
+        color: #8ea2b7;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .reactor-node.n1 { left: 22px; top: 38px; }
+      .reactor-node.n2 { right: 22px; top: 72px; }
+      .reactor-node.n3 { right: 34px; bottom: 52px; }
+      .reactor-node.n4 { left: 34px; bottom: 72px; }
+      .obsidian-side {
+        display: grid;
+        gap: 14px;
+      }
+      .ops-stack, .mission-list {
+        padding: 18px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background: rgba(255,255,255,.045);
+      }
+      .ops-stack h2, .mission-list h2 {
+        margin-bottom: 14px;
+      }
+      .ops-row, .mission-row {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        gap: 11px;
+        align-items: center;
+        min-height: 58px;
+        border-top: 1px solid rgba(148, 163, 184, .16);
+      }
+      .ops-row:first-of-type, .mission-row:first-of-type { border-top: 0; }
+      .ops-row b, .mission-row b {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        color: #071018;
+        background: #d6ff42;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      .ops-row span, .mission-row span {
+        overflow: hidden;
+        color: #dce6ef;
+        font-size: 13px;
+        font-weight: 900;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ops-row small, .mission-row small {
+        color: #91a3b7;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .obsidian-bottom {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .obsidian-bottom article {
+        min-height: 130px;
+        padding: 16px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background: rgba(255,255,255,.045);
+      }
+      .obsidian-bottom b, .obsidian-bottom span {
+        display: block;
+      }
+      .obsidian-bottom b {
+        margin-bottom: 24px;
+        color: #d6ff42;
+        font-size: 12px;
+      }
+      .obsidian-bottom strong {
+        display: block;
+        font-size: 24px;
+      }
+      .obsidian-bottom span {
+        margin-top: 6px;
+        color: #91a3b7;
+        font-size: 12px;
+      }
+
+      /* Demo B */
+      .spectrum {
+        position: relative;
+        color: #101828;
+        background:
+          linear-gradient(115deg, transparent 0 16%, rgba(37, 99, 235, .1) 16% 16.4%, transparent 16.4% 100%),
+          linear-gradient(148deg, transparent 0 65%, rgba(23, 165, 107, .12) 65% 65.5%, transparent 65.5% 100%),
+          #f8fbff;
+      }
+      .spectrum .demo-topbar {
+        border-bottom: 1px solid rgba(16, 24, 40, .08);
+        background: rgba(255,255,255,.7);
+      }
+      .spectrum .demo-nav {
+        border: 1px solid #dfe7f2;
+        background: #eef4fb;
+      }
+      .spectrum .demo-nav span {
+        color: #52657a;
+      }
+      .spectrum .demo-nav span:first-child {
+        color: white;
+        background: #101828;
+      }
+      .spectrum .demo-user {
+        color: #344054;
+        border: 1px solid #d9e2ef;
+        background: white;
+      }
+      .spectrum-body {
+        display: grid;
+        gap: 18px;
+        padding: 28px;
+      }
+      .spectrum-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 410px;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .spectrum-title {
+        position: relative;
+        min-height: 330px;
+        overflow: hidden;
+        padding: 28px;
+        border: 1px solid rgba(37, 99, 235, .16);
+        border-radius: 18px;
+        background:
+          linear-gradient(135deg, rgba(255,255,255,.96), rgba(235,246,255,.82)),
+          repeating-linear-gradient(90deg, rgba(16,24,40,.04) 0 1px, transparent 1px 18px);
+      }
+      .spectrum-title:after {
+        content: "";
+        position: absolute;
+        right: -84px;
+        bottom: 24px;
+        width: 440px;
+        height: 96px;
+        transform: rotate(-16deg);
+        background: linear-gradient(90deg, #101828, #2563eb 38%, #17a56b 72%, #d89000);
+        clip-path: polygon(0 28%, 100% 0, 92% 100%, 0 76%);
+        opacity: .9;
+      }
+      .spectrum-title .section-kicker {
+        color: var(--blue);
+      }
+      .spectrum-title h1 {
+        max-width: 760px;
+        margin-top: 14px;
+        color: #0f172a;
+      }
+      .spectrum-title p {
+        max-width: 620px;
+        margin-top: 18px;
+        color: #52657a;
+        font-size: 15px;
+      }
+      .spectrum .primary {
+        color: white;
+        background: #101828;
+        box-shadow: 0 18px 34px rgba(16, 24, 40, .16);
+      }
+      .spectrum .ghost {
+        color: #2563eb;
+        border-color: rgba(37, 99, 235, .28);
+        background: rgba(255,255,255,.74);
+      }
+      .spectrum-card {
+        padding: 22px;
+        border: 1px solid rgba(16, 24, 40, .08);
+        border-radius: 18px;
+        background: rgba(255,255,255,.78);
+        box-shadow: 0 24px 48px rgba(37, 99, 235, .08);
+        backdrop-filter: blur(14px);
+      }
+      .spectrum-score {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+      }
+      .score-ring {
+        display: grid;
+        place-items: center;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: conic-gradient(#17a56b 0 82%, #e7edf5 82% 100%);
+      }
+      .score-ring div {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: white;
+      }
+      .score-ring strong {
+        font-size: 34px;
+        line-height: 1;
+      }
+      .score-ring span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .score-list {
+        display: grid;
+        gap: 10px;
+      }
+      .score-list div {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr) 40px;
+        gap: 10px;
+        align-items: center;
+        color: #52657a;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .score-list i {
+        display: block;
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e7edf5;
+      }
+      .score-list u {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #2563eb, #17a56b);
+      }
+      .spectrum-matrix {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .matrix-card {
+        min-height: 190px;
+        padding: 18px;
+        border: 1px solid #dfe7f2;
+        border-radius: 16px;
+        background: rgba(255,255,255,.84);
+        box-shadow: 0 18px 42px rgba(16, 24, 40, .06);
+      }
+      .matrix-card em {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        color: white;
+        background: #101828;
+        font-style: normal;
+        font-weight: 900;
+      }
+      .matrix-card h2 {
+        margin-top: 18px;
+      }
+      .matrix-card p {
+        margin: 8px 0 16px;
+        color: #667085;
+        font-size: 12px;
+      }
+      .matrix-card strong {
+        font-size: 24px;
+      }
+      .spectrum-flow {
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 18px;
+      }
+      .pipeline, .watch-list {
+        padding: 20px;
+        border: 1px solid #dfe7f2;
+        border-radius: 18px;
+        background: rgba(255,255,255,.86);
+      }
+      .pipeline h2, .watch-list h2 {
+        margin-bottom: 16px;
+      }
+      .pipe-steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pipe-steps div {
+        min-height: 112px;
+        padding: 13px;
+        border-radius: 12px;
+        border: 1px solid #dfe7f2;
+        background: #f8fbff;
+      }
+      .pipe-steps b, .pipe-steps span, .pipe-steps small {
+        display: block;
+      }
+      .pipe-steps b {
+        color: var(--blue);
+        font-size: 12px;
+      }
+      .pipe-steps span {
+        margin-top: 12px;
+        font-weight: 900;
+      }
+      .pipe-steps small {
+        margin-top: 6px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .watch-list {
+        display: grid;
+        gap: 10px;
+      }
+      .watch-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid #dfe7f2;
+        border-radius: 12px;
+        background: #fbfdff;
+      }
+      .watch-row b, .watch-row span {
+        display: block;
+      }
+      .watch-row b { font-size: 13px; }
+      .watch-row span {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .watch-row em {
+        color: var(--amber);
+        font-style: normal;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      /* Demo C */
+      .tactical {
+        color: #151719;
+        background:
+          linear-gradient(90deg, rgba(21,23,25,.05) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(21,23,25,.05) 1px, transparent 1px),
+          #f5f1e8;
+        background-size: 22px 22px;
+      }
+      .tactical .demo-topbar {
+        min-height: 72px;
+        border-bottom: 3px solid #151719;
+        background: #f5f1e8;
+      }
+      .tactical .demo-nav {
+        border: 2px solid #151719;
+        border-radius: 0;
+        background: #fffaf0;
+      }
+      .tactical .demo-nav span {
+        border-radius: 0;
+        color: #151719;
+      }
+      .tactical .demo-nav span:first-child {
+        color: #fffaf0;
+        background: #151719;
+      }
+      .tactical .demo-user {
+        border: 2px solid #151719;
+        border-radius: 0;
+        background: #d6ff42;
+      }
+      .tactical-body {
+        display: grid;
+        gap: 18px;
+        padding: 28px;
+      }
+      .tactical-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+        border: 3px solid #151719;
+        background: #fffaf0;
+      }
+      .tactical-copy {
+        padding: 26px;
+        border-right: 3px solid #151719;
+      }
+      .tactical-copy .section-kicker {
+        color: #d92d20;
+      }
+      .tactical-copy h1 {
+        max-width: 800px;
+        margin-top: 12px;
+        font-family: "Songti SC", "STSong", serif;
+        font-size: clamp(38px, 5.2vw, 70px);
+        line-height: .98;
+      }
+      .tactical-copy p {
+        max-width: 660px;
+        margin-top: 16px;
+        color: #344054;
+        font-size: 15px;
+      }
+      .tactical .primary {
+        color: #fffaf0;
+        border: 2px solid #151719;
+        border-radius: 0;
+        background: #151719;
+        box-shadow: 6px 6px 0 #d6ff42;
+      }
+      .tactical .ghost {
+        color: #151719;
+        border: 2px solid #151719;
+        border-radius: 0;
+        background: #fffaf0;
+      }
+      .tactical-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-tile {
+        min-height: 148px;
+        padding: 18px;
+        border-left: 3px solid #151719;
+        border-bottom: 3px solid #151719;
+      }
+      .metric-tile:nth-child(odd) { border-left: 0; }
+      .metric-tile:nth-child(3), .metric-tile:nth-child(4) { border-bottom: 0; }
+      .metric-tile span, .metric-tile small {
+        display: block;
+        color: #52657a;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .metric-tile strong {
+        display: block;
+        margin: 12px 0;
+        font-size: 40px;
+        line-height: 1;
+      }
+      .tactical-grid {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr) 320px;
+        gap: 18px;
+      }
+      .tactical-panel {
+        border: 3px solid #151719;
+        background: #fffaf0;
+      }
+      .tactical-panel header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 54px;
+        padding: 0 16px;
+        border-bottom: 3px solid #151719;
+      }
+      .tactical-panel header h2 {
+        font-size: 18px;
+      }
+      .tactical-panel header b {
+        color: #d92d20;
+        font-size: 12px;
+      }
+      .checklist {
+        padding: 14px;
+      }
+      .check-row {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        min-height: 58px;
+        border-bottom: 2px solid #151719;
+      }
+      .check-row:last-child { border-bottom: 0; }
+      .check-row em {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        color: #fffaf0;
+        background: #151719;
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .check-row b, .check-row span {
+        display: block;
+      }
+      .check-row b {
+        font-size: 13px;
+      }
+      .check-row span {
+        margin-top: 4px;
+        color: #667085;
+        font-size: 12px;
+      }
+      .check-row small {
+        color: #d92d20;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .map-board {
+        position: relative;
+        min-height: 420px;
+        padding: 18px;
+      }
+      .map-board:before {
+        content: "";
+        position: absolute;
+        inset: 72px 34px 34px;
+        border: 2px dashed rgba(21,23,25,.26);
+        clip-path: polygon(8% 8%, 84% 0, 100% 44%, 72% 100%, 14% 88%, 0 38%);
+      }
+      .map-card {
+        position: absolute;
+        width: 150px;
+        padding: 12px;
+        border: 2px solid #151719;
+        background: #d6ff42;
+        box-shadow: 5px 5px 0 rgba(21,23,25,.15);
+      }
+      .map-card b, .map-card span {
+        display: block;
+      }
+      .map-card b {
+        font-size: 13px;
+      }
+      .map-card span {
+        margin-top: 5px;
+        color: #344054;
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .map-card.a { left: 34px; top: 86px; }
+      .map-card.b { right: 40px; top: 126px; background: #9ee7ff; }
+      .map-card.c { left: 42%; bottom: 48px; background: #ffd166; }
+      .tactical-log {
+        padding: 14px;
+      }
+      .log-row {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 12px;
+        min-height: 56px;
+        padding: 10px 0;
+        border-bottom: 2px solid #151719;
+      }
+      .log-row:last-child { border-bottom: 0; }
+      .log-row time {
+        font-size: 12px;
+        font-weight: 1000;
+      }
+      .log-row b {
+        display: block;
+        font-size: 13px;
+      }
+      .log-row span {
+        display: block;
+        margin-top: 4px;
+        color: #667085;
+        font-size: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .demo-switcher {
+          display: grid;
+          padding: 12px 16px;
+        }
+        .switcher-brand {
+          min-width: 0;
+        }
+        .demo-section {
+          padding: 18px;
+        }
+        .demo-topbar {
+          flex-wrap: wrap;
+          padding: 14px 18px;
+        }
+        .demo-nav {
+          order: 3;
+          width: 100%;
+          overflow: auto;
+          justify-content: flex-start;
+        }
+        .demo-user {
+          display: none;
+        }
+        .obsidian-grid,
+        .obsidian-hero,
+        .spectrum-hero,
+        .spectrum-flow,
+        .tactical-hero,
+        .tactical-grid {
+          grid-template-columns: 1fr;
+        }
+        .obsidian-bottom,
+        .spectrum-matrix,
+        .pipe-steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tactical-copy {
+          border-right: 0;
+          border-bottom: 3px solid #151719;
+        }
+        .metric-tile:nth-child(odd) {
+          border-left: 3px solid #151719;
+        }
+        .metric-tile:nth-child(1),
+        .metric-tile:nth-child(2) {
+          border-bottom: 3px solid #151719;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .demo-section {
+          padding: 12px;
+        }
+        .demo-canvas {
+          border-radius: 18px;
+          min-height: auto;
+        }
+        h1 {
+          font-size: 34px;
+          line-height: 1.08;
+          word-break: break-all;
+        }
+        p {
+          overflow-wrap: anywhere;
+        }
+        .obsidian-grid,
+        .spectrum-body,
+        .tactical-body {
+          padding: 16px;
+        }
+        .obsidian-copy,
+        .spectrum-title,
+        .spectrum-card,
+        .tactical-copy {
+          padding: 18px;
+        }
+        .reactor {
+          min-height: 330px;
+        }
+        .reactor-ring {
+          width: 220px;
+          height: 220px;
+        }
+        .reactor-ring:after {
+          inset: 52px;
+          font-size: 20px;
+        }
+        .reactor-node {
+          width: 108px;
+          font-size: 11px;
+        }
+        .reactor-node.n1 { left: 10px; }
+        .reactor-node.n2 { right: 10px; }
+        .reactor-node.n3 { right: 10px; }
+        .reactor-node.n4 { left: 10px; }
+        .obsidian-bottom,
+        .spectrum-matrix,
+        .pipe-steps,
+        .tactical-metrics {
+          grid-template-columns: 1fr;
+        }
+        .spectrum-score {
+          grid-template-columns: 1fr;
+        }
+        .score-ring {
+          justify-self: center;
+        }
+        .tactical-grid {
+          gap: 12px;
+        }
+        .map-board {
+          min-height: 330px;
+        }
+        .map-card {
+          position: relative;
+          left: auto !important;
+          right: auto !important;
+          top: auto !important;
+          bottom: auto !important;
+          width: auto;
+          margin-top: 10px;
+        }
+        .map-board:before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-switcher" aria-label="首页设计方案切换">
+      <div class="switcher-brand">
+        <img src="../assets/360-zhiwang-logo.png" alt="360智网" />
+        <span>首页设计 Demo</span>
+      </div>
+      <div class="switcher-tabs">
+        <a href="#obsidian">A 黑曜指挥舱</a>
+        <a href="#spectrum">B 光谱运营台</a>
+        <a href="#tactical">C 硬核战情板</a>
+      </div>
+    </nav>
+
+    <section class="demo-section" id="obsidian">
+      <div class="demo-canvas obsidian">
+        <header class="demo-topbar">
+          <div class="demo-logo"><img src="../assets/360-zhiwang-logo.png" alt="360智网" /></div>
+          <nav class="demo-nav" aria-label="方案 A 导航">
+            <span>首页</span><span>企业知识库</span><span>生成官网</span><span>发布与域名</span><span>数据分析</span>
+          </nav>
+          <div class="demo-user">133****0748</div>
+        </header>
+        <main class="obsidian-grid">
+          <section>
+            <div class="obsidian-hero">
+              <article class="obsidian-copy">
+                <div>
+                  <span class="section-kicker">Command Center / Current Site</span>
+                  <h1><span class="line">东星制冷官网</span><span class="line">运营指挥舱</span></h1>
+                  <p>用更强的战情感把资料、页面、SEO/GEO、发布与流量聚到一个入口，让首页像一个正在运行的网站引擎。</p>
+                </div>
+                <div class="cta-row">
+                  <button class="primary" type="button">继续编辑官网</button>
+                  <button class="ghost" type="button">查看上线状态</button>
+                </div>
+              </article>
+              <article class="reactor" aria-label="网站生成与运营中枢">
+                <div class="reactor-ring"></div>
+                <div class="reactor-node n1">企业知识库<small>42 字段 / 21 来源</small></div>
+                <div class="reactor-node n2">生成官网<small>8 页面 / 1 草稿</small></div>
+                <div class="reactor-node n3">发布上线<small>ICP 短信核验</small></div>
+                <div class="reactor-node n4">数据回流<small>12,480 PV</small></div>
+              </article>
+            </div>
+            <div class="obsidian-bottom">
+              <article><b>KB_READY</b><strong>84%</strong><span>资料完整度</span></article>
+              <article><b>SEO_SCORE</b><strong>76</strong><span>标题与收录待处理</span></article>
+              <article><b>GEO_SCORE</b><strong>82</strong><span>AI Bot 抓取 186 次</span></article>
+              <article><b>LAUNCH</b><strong>63%</strong><span>备案流程推进中</span></article>
+            </div>
+          </section>
+          <aside class="obsidian-side">
+            <section class="ops-stack">
+              <h2>实时信号</h2>
+              <div class="signal-board">
+                <div class="signal-card" style="--accent:#d6ff42"><span>近 7 天访问</span><strong>12,480</strong><small>PV 环比 +18%</small></div>
+                <div class="signal-card" style="--accent:#7ee9d1"><span>首页抓取</span><strong>74</strong><small>AI Bot 最近 7 天访问</small></div>
+                <div class="signal-card" style="--accent:#d89000"><span>产品页</span><strong>偏高</strong><small>退出率需要复盘</small></div>
+              </div>
+            </section>
+            <section class="mission-list">
+              <h2>今日任务</h2>
+              <div class="mission-row"><b>1</b><span>补齐产品参数字段</span><small>P0</small></div>
+              <div class="mission-row"><b>2</b><span>处理 SEO 标题重复</span><small>P0</small></div>
+              <div class="mission-row"><b>3</b><span>推进 ICP 短信核验</span><small>P1</small></div>
+              <div class="mission-row"><b>4</b><span>复盘产品页退出</span><small>P1</small></div>
+            </section>
+          </aside>
+        </main>
+      </div>
+    </section>
+
+    <section class="demo-section" id="spectrum">
+      <div class="demo-canvas spectrum">
+        <header class="demo-topbar">
+          <div class="demo-logo"><img src="../assets/360-zhiwang-logo.png" alt="360智网" /></div>
+          <nav class="demo-nav" aria-label="方案 B 导航">
+            <span>首页</span><span>企业知识库</span><span>生成官网</span><span>发布与域名</span><span>数据分析</span>
+          </nav>
+          <div class="demo-user">企业版</div>
+        </header>
+        <main class="spectrum-body">
+          <section class="spectrum-hero">
+            <article class="spectrum-title">
+              <span class="section-kicker">360 Zhiwang / Operation Home</span>
+              <h1>把一个企业官网，整理成可运营的资产</h1>
+              <p>首页用更明确的层次承接当前站点状态：资料是否足够、页面是否完整、SEO/GEO 是否健康、上线是否卡住、访问是否回流。</p>
+              <div class="cta-row">
+                <button class="primary" type="button">继续编辑官网</button>
+                <button class="ghost" type="button">补充企业知识库</button>
+              </div>
+            </article>
+            <article class="spectrum-card">
+              <div class="spectrum-score">
+                <div class="score-ring"><div><strong>82</strong><span>综合健康</span></div></div>
+                <div class="score-list">
+                  <div><span>资料完整</span><i><u style="width:84%"></u></i><b>84</b></div>
+                  <div><span>SEO 健康</span><i><u style="width:76%"></u></i><b>76</b></div>
+                  <div><span>GEO 表现</span><i><u style="width:82%"></u></i><b>82</b></div>
+                  <div><span>上线进度</span><i><u style="width:63%"></u></i><b>63</b></div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="spectrum-matrix">
+            <article class="matrix-card"><em>01</em><h2>企业知识库</h2><p>官网、画册、资质、联系方式汇总成结构化字段。</p><strong>42 项</strong></article>
+            <article class="matrix-card"><em>02</em><h2>生成官网</h2><p>首页、产品中心、解决方案、案例中心等页面已成型。</p><strong>8 页</strong></article>
+            <article class="matrix-card"><em>03</em><h2>SEO / GEO</h2><p>标题、摘要、FAQ、AI Bot 抓取与页面摘要持续优化。</p><strong>82 分</strong></article>
+            <article class="matrix-card"><em>04</em><h2>发布上线</h2><p>正式上线流程停在 ICP 备案短信核验节点。</p><strong>63%</strong></article>
+          </section>
+
+          <section class="spectrum-flow">
+            <article class="pipeline">
+              <h2>官网运营链路</h2>
+              <div class="pipe-steps">
+                <div><b>01</b><span>资料入库</span><small>企业事实、产品、案例</small></div>
+                <div><b>02</b><span>生成官网</span><small>页面结构与内容草稿</small></div>
+                <div><b>03</b><span>SEO/GEO</span><small>搜索与 AI 可读优化</small></div>
+                <div><b>04</b><span>发布上线</span><small>备案、域名、SSL</small></div>
+                <div><b>05</b><span>数据回流</span><small>访问、抓取、转化</small></div>
+              </div>
+            </article>
+            <article class="watch-list">
+              <h2>需要关注</h2>
+              <div class="watch-row"><div><b>产品参数字段不完整</b><span>会影响产品页生成和 AI 问答质量。</span></div><em>P0</em></div>
+              <div class="watch-row"><div><b>/products 退出偏高</b><span>建议复盘首屏承接和咨询入口。</span></div><em>P1</em></div>
+              <div class="watch-row"><div><b>备案短信核验待完成</b><span>影响正式域名绑定和生产发布。</span></div><em>P1</em></div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section class="demo-section" id="tactical">
+      <div class="demo-canvas tactical">
+        <header class="demo-topbar">
+          <div class="demo-logo"><img src="../assets/360-zhiwang-logo.png" alt="360智网" /></div>
+          <nav class="demo-nav" aria-label="方案 C 导航">
+            <span>首页</span><span>企业知识库</span><span>生成官网</span><span>发布与域名</span><span>数据分析</span>
+          </nav>
+          <div class="demo-user">LIVE</div>
+        </header>
+        <main class="tactical-body">
+          <section class="tactical-hero">
+            <article class="tactical-copy">
+              <span class="section-kicker">Daily Operation Board</span>
+              <h1>企业官网今日作战板</h1>
+              <p>把首页做成一个硬核、克制、极有辨识度的运营面板。用户一进来就知道当前站点哪里好、哪里卡、下一步做什么。</p>
+              <div class="cta-row">
+                <button class="primary" type="button">处理今日任务</button>
+                <button class="ghost" type="button">查看站点地图</button>
+              </div>
+            </article>
+            <aside class="tactical-metrics">
+              <div class="metric-tile"><span>知识库字段</span><strong>42</strong><small>产品参数待补 6 项</small></div>
+              <div class="metric-tile"><span>页面资产</span><strong>8</strong><small>6 个已发布</small></div>
+              <div class="metric-tile"><span>GEO 分析</span><strong>82</strong><small>AI Bot 抓取 186 次</small></div>
+              <div class="metric-tile"><span>发布进度</span><strong>63%</strong><small>ICP备案待核验</small></div>
+            </aside>
+          </section>
+
+          <section class="tactical-grid">
+            <article class="tactical-panel">
+              <header><h2>待办清单</h2><b>4 ITEMS</b></header>
+              <div class="checklist">
+                <div class="check-row"><em>1</em><div><b>补齐产品参数字段</b><span>产品页和 FAQ 生成依赖这些字段。</span></div><small>P0</small></div>
+                <div class="check-row"><em>2</em><div><b>处理 SEO 标题重复</b><span>产品页与方案页标题相似。</span></div><small>P0</small></div>
+                <div class="check-row"><em>3</em><div><b>ICP备案短信核验</b><span>正式上线的当前卡点。</span></div><small>P1</small></div>
+                <div class="check-row"><em>4</em><div><b>产品页退出分析</b><span>访问量高，下游贡献偏低。</span></div><small>P1</small></div>
+              </div>
+            </article>
+            <article class="tactical-panel">
+              <header><h2>站点地图</h2><b>8 PAGES</b></header>
+              <div class="map-board">
+                <div class="map-card a"><b>首页</b><span>入口页 / 品牌实体</span></div>
+                <div class="map-card b"><b>产品中心</b><span>退出率偏高</span></div>
+                <div class="map-card c"><b>解决方案</b><span>停留 03:59</span></div>
+              </div>
+            </article>
+            <article class="tactical-panel">
+              <header><h2>实时日志</h2><b>STREAM</b></header>
+              <div class="tactical-log">
+                <div class="log-row"><time>09:12</time><div><b>GPTBot 抓取首页</b><span>返回 200，GEO 评分 88。</span></div></div>
+                <div class="log-row"><time>10:20</time><div><b>产品页新增访问峰值</b><span>入口来源以搜索引擎为主。</span></div></div>
+                <div class="log-row"><time>11:04</time><div><b>知识库发现字段缺口</b><span>6 项产品参数建议补充。</span></div></div>
+                <div class="log-row"><time>14:31</time><div><b>备案流程等待客户动作</b><span>短信核验未完成。</span></div></div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </section>
+  </body>
+</html>

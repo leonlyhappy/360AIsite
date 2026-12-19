@@ -1,0 +1,481 @@
+.gq-info,
+.gq-filters,
+.gq-board {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px #1b3d7605;
+  overflow: hidden;
+}
+.gq-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.gq-info .gq-grid,
+.gq-note {
+  grid-column: 1 / -1;
+}
+.gq-info .gq-grid {
+  border-top: 1px solid #edf0f6;
+}
+.gq-note {
+  padding: 0 28px 18px;
+}
+.gq-head,
+.gq-grid,
+.gq-end,
+.gq-stages-title,
+.gq-filter,
+.gq-filter > div,
+.gq-stage-head,
+.gq-tools,
+.gq-url {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gq-head {
+  justify-content: space-between;
+  padding: 20px 0 20px 28px;
+}
+.gq-head h2 {
+  font-size: 20px;
+}
+.gq-head p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.gq-upload {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.gq-upload svg,
+.gq-grid h3 svg {
+  color: var(--blue);
+  width: 18px;
+  height: 18px;
+}
+.gq-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0;
+}
+.gq-company,
+.gq-audiences {
+  padding: 20px 28px 24px;
+  min-width: 0;
+}
+.gq-grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+}
+.gq-company {
+  border-right: 1px solid #edf0f6;
+}
+.gq-company label {
+  margin: 13px 0 0;
+  font-size: 13px;
+  color: #344158;
+}
+.gq-company input:not([type="file"]),
+.gq-company textarea {
+  margin-top: 6px;
+  background: #fff;
+}
+.gq-company textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.gq-url {
+  gap: 8px;
+  align-items: end;
+}
+.gq-url button {
+  color: var(--blue);
+  background: var(--light);
+  border-color: transparent;
+}
+.gq-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.gq-audiences p {
+  margin: 6px 0 16px;
+  font-size: 13px;
+}
+.gq-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  max-height: 430px;
+  overflow: auto;
+}
+.gq-item {
+  background: #f6f9ff;
+  border: 1px solid #e5ecf9;
+  border-radius: 11px;
+  padding: 12px 14px;
+}
+.gq-item .row {
+  gap: 10px;
+}
+.gq-item .row + .row {
+  margin-top: 8px;
+}
+.gq-item .row > span {
+  width: 22px;
+  flex: none;
+  padding: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--blue);
+}
+.gq-item .row > svg {
+  width: 22px;
+  color: #8596b1;
+}
+.gq-item .row button {
+  flex: none;
+  padding: 0;
+  width: 22px;
+}
+.gq-item input[name] {
+  padding: 7px 10px;
+  background: #fff;
+}
+.gq-item input[name="gq-name"] {
+  font-weight: 600;
+}
+.gq-item details {
+  font-size: 12px;
+  color: #667795;
+  margin: 6px 0 0 32px;
+}
+.gq-item summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.gq-item details label {
+  margin-top: 8px;
+}
+.gq-item details textarea {
+  min-height: 64px;
+  resize: vertical;
+  background: white;
+}
+.gq-end {
+  grid-area: 1 / 2;
+  justify-content: flex-end;
+  padding: 16px 28px 16px 12px;
+  flex-wrap: wrap;
+}
+.gq-end .primary {
+  min-height: 40px;
+  padding: 0 20px;
+}
+
+.gq-filters {
+  padding: 14px 22px;
+}
+.gq-filter {
+  gap: 20px;
+  align-items: start;
+  padding: 5px 0;
+}
+.gq-filter + .gq-filter {
+  padding-top: 12px;
+  margin-top: 6px;
+  border-top: 1px dashed #e6ebf3;
+}
+.gq-filter strong {
+  color: #68788c;
+  line-height: 34px;
+  font-weight: 500;
+  flex: none;
+}
+.gq-filter > div {
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.gq-filter > .link {
+  flex: none;
+}
+.gq-filter > div button {
+  border: 1px solid transparent;
+  line-height: 22px;
+  border-radius: 8px;
+  padding: 5px 11px;
+  min-height: 34px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gq-filter > div .gq-on,
+.gq-filter > div .gq-on:hover {
+  background: #eaf2ff;
+  color: #1858cd;
+  font-weight: 600;
+  border-color: transparent;
+}
+.gq-stages-title {
+  margin: 24px 0 14px;
+  flex-wrap: wrap;
+}
+.gq-stages-title > div {
+  margin-right: auto;
+}
+.gq-stages-title h3 {
+  font-size: 17px;
+}
+.gq-stages-title small {
+  margin-left: 6px;
+  font-size: 13px;
+}
+.gq-stages-title p {
+  margin: 3px 0 0;
+  font-size: 13px;
+}
+.gq-stages-title label {
+  font-weight: 400;
+  color: #536173;
+}
+.gq-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.gq-stage {
+  min-width: 0;
+  border-left: 1px solid #e7ecf4;
+}
+.gq-stage:first-child {
+  border-left: 0;
+}
+.gq-stage-head {
+  padding: 12px 12px;
+  gap: 8px;
+  background: #f7faff;
+  border-bottom: 1px solid #e5ecf8;
+}
+.gq-stage-head span {
+  color: #376cdf;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.gq-stage-head h3 {
+  font-size: 15px;
+}
+.gq-stage-head small {
+  white-space: nowrap;
+}
+.gq-stage-head button {
+  margin-left: auto;
+  width: 24px;
+  min-height: 26px;
+  color: var(--blue);
+}
+.gq-line {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #f0f2f6;
+}
+.gq-view {
+  flex: 1;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 13px 14px 19px;
+  min-height: 88px;
+  gap: 9px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.6;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #2a394f;
+  overflow-wrap: anywhere;
+}
+.gq-view b {
+  color: #8594ac;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.gq-line.gq-found .gq-view,
+.gq-line:focus-within .gq-view,
+.gq-line:hover .gq-view {
+  background: #f0f6ff;
+  color: #164fbb;
+}
+.gq-tools {
+  position: absolute;
+  right: 6px;
+  bottom: 1px;
+  gap: 0;
+  visibility: hidden;
+}
+.gq-line:is(:hover, :focus-within) .gq-tools {
+  visibility: visible;
+}
+.gq-tools button {
+  width: 28px;
+  min-height: 20px;
+  padding: 0;
+}
+.gq-tools svg {
+  width: 14px;
+  height: 14px;
+}
+.gq-tools button:hover {
+  color: var(--blue);
+  background: #e4eeff;
+}
+.gq-tools button:last-child:hover,
+.gq-item button:hover {
+  color: #cf374e;
+}
+.gq-more {
+  width: 100%;
+  min-height: 40px;
+  font-size: 13px;
+  color: #5472a0;
+  border-radius: 0;
+}
+.gq-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.gq-empty {
+  padding: 28px 12px;
+  text-align: center;
+}
+#gqQuestionForm label {
+  margin-top: 18px;
+}
+#gqQuestionForm select {
+  display: block;
+  margin-top: 8px;
+}
+
+@media (max-width: 1080px) {
+  .gq-company,
+  .gq-audiences {
+    padding: 20px;
+  }
+  .gq-board {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .gq-stage {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .gq-line {
+    flex-direction: row;
+    align-items: center;
+  }
+  .gq-stage-head {
+    padding: 10px 18px;
+  }
+  .gq-view {
+    min-height: 48px;
+    align-items: center;
+    padding: 11px 16px;
+  }
+  .gq-tools {
+    display: flex;
+    position: static;
+    margin-right: 8px;
+    visibility: visible;
+  }
+  .gq-tools button {
+    width: 34px;
+    min-height: 36px;
+  }
+}
+@media (min-width: 1081px) and (hover: none) {
+  .gq-tools {
+    visibility: visible;
+  }
+  .gq-tools button {
+    min-height: 32px;
+  }
+  .gq-view {
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .gq-info {
+    display: block;
+  }
+  .gq-end {
+    border-top: 1px solid #edf0f6;
+  }
+  .gq-note {
+    display: block;
+    padding: 0 16px 16px;
+  }
+  .gq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gq-company {
+    border: 0;
+    border-bottom: 1px solid #edf0f6;
+  }
+  .gq-head,
+  .gq-end,
+  .gq-company,
+  .gq-audiences,
+  .gq-filters {
+    padding: 16px;
+  }
+  .gq-head {
+    flex-wrap: wrap;
+  }
+  .gq-end .primary {
+    flex: 1;
+  }
+  .gq-products {
+    max-height: none;
+    overflow: visible;
+  }
+  .gq-item {
+    padding: 12px;
+  }
+  .gq-filter {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .gq-filter > div {
+    flex-basis: 100%;
+  }
+  .gq-filter > .link {
+    order: -1;
+    margin-left: auto;
+  }
+  .gq-filter strong {
+    order: -2;
+  }
+  .gq-stages-title {
+    gap: 6px;
+  }
+  .gq-stages-title button {
+    padding: 0 10px;
+  }
+}

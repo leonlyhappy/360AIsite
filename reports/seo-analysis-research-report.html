@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SEO 分析与统计产品调研报告</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #14201f;
+        --muted: #60706d;
+        --line: #dfe6e3;
+        --paper: #fbfcf9;
+        --soft: #f0f4f1;
+        --teal: #0f766e;
+        --green: #2f8f46;
+        --blue: #2563eb;
+        --amber: #d97706;
+        --red: #c2410c;
+        --violet: #6d28d9;
+        --shadow: 0 18px 40px rgba(20, 32, 31, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(20, 32, 31, 0.04) 1px, transparent 1px),
+          linear-gradient(rgba(20, 32, 31, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 42px 42px;
+        color: var(--ink);
+        font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        line-height: 1.62;
+      }
+
+      a {
+        color: var(--teal);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(15, 118, 110, 0.28);
+      }
+
+      a:hover {
+        color: var(--blue);
+        border-bottom-color: rgba(37, 99, 235, 0.45);
+      }
+
+      .page {
+        width: min(1180px, calc(100vw - 36px));
+        margin: 0 auto;
+        padding: 42px 0 64px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) 360px;
+        gap: 28px;
+        align-items: stretch;
+        min-height: 380px;
+      }
+
+      .hero-main {
+        position: relative;
+        display: grid;
+        align-content: end;
+        overflow: hidden;
+        min-height: 380px;
+        padding: 34px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(120deg, rgba(15, 118, 110, 0.13), transparent 44%),
+          radial-gradient(circle at 82% 18%, rgba(217, 119, 6, 0.16), transparent 28%),
+          #ffffff;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-main::before {
+        content: "";
+        position: absolute;
+        inset: 28px 34px auto auto;
+        width: 238px;
+        height: 238px;
+        border: 1px solid rgba(20, 32, 31, 0.13);
+        border-radius: 50%;
+        background:
+          conic-gradient(from 160deg, rgba(15, 118, 110, 0.18), rgba(37, 99, 235, 0.16), rgba(217, 119, 6, 0.18), rgba(15, 118, 110, 0.18));
+        opacity: 0.52;
+      }
+
+      .hero-main::after {
+        content: "SEO";
+        position: absolute;
+        top: 34px;
+        right: 44px;
+        color: rgba(20, 32, 31, 0.08);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(92px, 14vw, 168px);
+        font-weight: 700;
+        line-height: 0.9;
+      }
+
+      .hero-main > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        font-size: clamp(40px, 6vw, 76px);
+        font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      }
+
+      .lead {
+        max-width: 760px;
+        margin: 22px 0 0;
+        color: #33413f;
+        font-size: 18px;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 14px;
+      }
+
+      .signal {
+        display: grid;
+        align-content: space-between;
+        min-height: 112px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .signal strong {
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      .signal span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .signal:nth-child(1) {
+        border-top: 5px solid var(--teal);
+      }
+
+      .signal:nth-child(2) {
+        border-top: 5px solid var(--amber);
+      }
+
+      .signal:nth-child(3) {
+        border-top: 5px solid var(--blue);
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 6px 12px;
+        border: 1px solid rgba(20, 32, 31, 0.13);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: #354643;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .section {
+        margin-top: 46px;
+        padding-top: 30px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 20px;
+        align-items: end;
+        margin-bottom: 20px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(25px, 3.8vw, 42px);
+        font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      }
+
+      .section-head p {
+        max-width: 780px;
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: #41504e;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .summary-card,
+      .tile,
+      .product,
+      .decision,
+      .source-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 10px 24px rgba(20, 32, 31, 0.05);
+      }
+
+      .summary-card {
+        min-height: 192px;
+        padding: 18px;
+      }
+
+      .summary-card b {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .summary-card span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .summary-card i {
+        display: block;
+        width: 44px;
+        height: 5px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        background: var(--teal);
+      }
+
+      .summary-card:nth-child(2) i { background: var(--blue); }
+      .summary-card:nth-child(3) i { background: var(--amber); }
+      .summary-card:nth-child(4) i { background: var(--green); }
+      .summary-card:nth-child(5) i { background: var(--violet); }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      table {
+        width: 100%;
+        min-width: 960px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 16px 16px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        text-align: left;
+      }
+
+      th {
+        background: #edf3f0;
+        color: #233330;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      td {
+        color: #31423f;
+        font-size: 14px;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td strong {
+        color: var(--ink);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .chip {
+        display: inline-flex;
+        min-height: 26px;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #eef6f3;
+        color: #31504a;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+      }
+
+      .badge {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(145deg, rgba(15, 118, 110, 0.11), rgba(37, 99, 235, 0.08)),
+          #ffffff;
+        color: var(--teal);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 34px;
+        font-weight: 800;
+      }
+
+      .product h3 {
+        font-size: 22px;
+      }
+
+      .product p {
+        margin: 8px 0 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .product ul,
+      .decision ul {
+        margin: 0;
+        padding-left: 18px;
+        color: #31423f;
+        font-size: 14px;
+      }
+
+      .product li,
+      .decision li {
+        margin: 6px 0;
+      }
+
+      .design-map {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .wireframe {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(239, 246, 243, 0.92)),
+          #ffffff;
+      }
+
+      .screen {
+        display: grid;
+        grid-template-columns: 158px 1fr;
+        gap: 12px;
+        min-height: 360px;
+        padding: 12px;
+        border: 1px solid #cfdad6;
+        border-radius: 8px;
+        background: #f9fbfa;
+      }
+
+      .side-nav {
+        padding: 12px;
+        border-radius: 6px;
+        background: #172522;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .side-nav b {
+        display: block;
+        margin-bottom: 16px;
+        color: #ffffff;
+      }
+
+      .side-nav span {
+        display: block;
+        margin: 9px 0;
+        padding: 7px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+
+      .side-nav span.active {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .screen-main {
+        display: grid;
+        gap: 12px;
+      }
+
+      .toolbar,
+      .mini-card,
+      .chart,
+      .issue-row {
+        border: 1px solid #dbe4e0;
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 48px;
+        padding: 10px 12px;
+      }
+
+      .toolbar b {
+        font-size: 14px;
+      }
+
+      .toolbar span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .mini-card {
+        min-height: 74px;
+        padding: 10px;
+      }
+
+      .mini-card span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .mini-card b {
+        display: block;
+        margin-top: 8px;
+        font-size: 20px;
+      }
+
+      .chart {
+        min-height: 140px;
+        padding: 16px;
+      }
+
+      .bars {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        align-items: end;
+        height: 104px;
+      }
+
+      .bars i {
+        display: block;
+        border-radius: 5px 5px 0 0;
+        background: linear-gradient(180deg, var(--teal), #86d2c3);
+      }
+
+      .issue-row {
+        display: grid;
+        grid-template-columns: 82px 1fr 82px;
+        gap: 10px;
+        align-items: center;
+        min-height: 46px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .sev {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 24px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-weight: 900;
+      }
+
+      .sev.high { background: var(--red); }
+      .sev.mid { background: var(--amber); }
+      .sev.low { background: var(--green); }
+
+      .adopt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .tile {
+        padding: 18px;
+      }
+
+      .tile h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+      }
+
+      .tile p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .tile .tagline {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .decision {
+        padding: 20px;
+      }
+
+      .decision-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .decision h3 {
+        margin-bottom: 10px;
+        font-size: 22px;
+      }
+
+      .mvp {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 18px;
+        align-items: stretch;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .mvp-aside {
+        padding: 22px;
+        background: #14201f;
+        color: #ffffff;
+      }
+
+      .mvp-aside b {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 52px;
+        line-height: 0.95;
+      }
+
+      .mvp-aside span {
+        display: block;
+        margin-top: 12px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 13px;
+      }
+
+      .mvp-steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        padding: 18px;
+      }
+
+      .step {
+        min-height: 148px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f9fbfa;
+      }
+
+      .step strong {
+        display: block;
+        color: var(--teal);
+        font-size: 13px;
+      }
+
+      .step b {
+        display: block;
+        margin: 8px 0;
+        font-size: 17px;
+      }
+
+      .step span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .source-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .source-card {
+        min-height: 132px;
+        padding: 16px;
+      }
+
+      .source-card b {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .source-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .note {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-left: 5px solid var(--amber);
+        background: rgba(217, 119, 6, 0.08);
+        color: #4f3d26;
+        font-size: 14px;
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .design-map,
+        .decision-grid,
+        .mvp,
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-grid,
+        .adopt-grid,
+        .source-grid,
+        .mvp-steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-main {
+          min-height: 340px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100vw - 24px, 1180px);
+          padding-top: 22px;
+        }
+
+        .hero-main {
+          min-height: 320px;
+          padding: 24px;
+        }
+
+        .summary-grid,
+        .adopt-grid,
+        .source-grid,
+        .mvp-steps,
+        .mini-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product {
+          grid-template-columns: 1fr;
+        }
+
+        .screen {
+          grid-template-columns: 1fr;
+        }
+
+        .side-nav {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+
+        .side-nav b {
+          grid-column: 1 / -1;
+          margin-bottom: 2px;
+        }
+
+        .side-nav span {
+          margin: 0;
+        }
+
+        .issue-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero" aria-label="报告概览">
+        <div class="hero-main">
+          <p class="eyebrow">调研报告 · 2026-05-29</p>
+          <h1>SEO 分析与统计产品怎么做</h1>
+          <p class="lead">本报告面向 360智网后台的 SEO 统计页面设计，横向观察国内外搜索引擎站长平台与第三方 SEO 工具，重点回答三个问题：它们分析什么维度、页面功能板块怎么组织、我们应该如何落成一个客户看得懂且能行动的 SEO 模块。</p>
+          <div class="meta-row">
+            <span class="pill">国内：百度搜索资源平台 / 5118 / 爱站 / 站长之家</span>
+            <span class="pill">国外：Google Search Console / Bing Webmaster Tools / Semrush / Ahrefs / Screaming Frog / Similarweb</span>
+            <span class="pill">输出用途：360智网后台 SEO 统计设计</span>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <div class="signal">
+            <strong>8 类</strong>
+            <span>搜索表现、关键词、收录、抓取、技术健康、内容意图、外链、竞品</span>
+          </div>
+          <div class="signal">
+            <strong>4 层</strong>
+            <span>搜索引擎官方数据、第三方估算数据、站内爬虫数据、业务转化数据</span>
+          </div>
+          <div class="signal">
+            <strong>1 个原则</strong>
+            <span>先把 SEO 做成可验证的诊断与行动闭环，再逐步加入高级竞品和 AI 曝光能力</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">核心判断</p>
+            <h2>SEO 产品不是“一个分数”，而是一条证据链</h2>
+            <p>国内站长工具更像“查询入口集合”，国外 SEO SaaS 更像“项目化工作台”。但两者的底层逻辑一致：从搜索曝光开始，落到页面、关键词和具体修复项。</p>
+          </div>
+          <span class="label">结论优先</span>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <i></i>
+            <b>结果层看展现与点击</b>
+            <span>官方站长平台最核心的是展现、点击、CTR、平均排名，再按关键词、页面、设备、国家或日期拆分。</span>
+          </article>
+          <article class="summary-card">
+            <i></i>
+            <b>机会层看关键词与页面</b>
+            <span>第三方 SEO 工具把关键词库、排名监控、页面排行和竞品差距放在核心位置，用来指导内容生产。</span>
+          </article>
+          <article class="summary-card">
+            <i></i>
+            <b>健康层看收录与抓取</b>
+            <span>没有收录就没有搜索流量，所以 sitemap、robots、索引量、抓取异常、死链和重定向是固定板块。</span>
+          </article>
+          <article class="summary-card">
+            <i></i>
+            <b>修复层看问题优先级</b>
+            <span>优秀产品不会只列数据，还会把问题分成严重、警告、提示，并告诉用户下一步该改哪里。</span>
+          </article>
+          <article class="summary-card">
+            <i></i>
+            <b>趋势层开始接入 AI</b>
+            <span>站长之家、Bing、Ahrefs、Semrush 都开始把 AI 搜索、AI 曝光或 GEO 放进 SEO 体系，但通常仍是独立板块。</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">统计维度</p>
+            <h2>主流 SEO 分析会从哪些维度看</h2>
+            <p>下面这张表是最重要的产品骨架。对 360智网而言，第一版不需要全部做深，但这 8 类维度基本构成 SEO 统计页面的完整边界。</p>
+          </div>
+          <span class="label">可落成导航</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>常见指标</th>
+                <th>常见拆分方式</th>
+                <th>代表产品</th>
+                <th>对 360智网的页面含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>搜索表现</strong></td>
+                <td>展现、点击、CTR、平均排名、搜索类型、趋势、同比/环比。</td>
+                <td>关键词、页面、日期、设备、国家/地区、搜索外观、PC/移动。</td>
+                <td>Google Search Console、百度搜索资源平台、Bing Webmaster Tools。</td>
+                <td>SEO 统计首页必须有“搜索结果表现”区域，但需要绑定官方平台或导入数据，否则只能展示模拟/待接入状态。</td>
+              </tr>
+              <tr>
+                <td><strong>关键词与排名</strong></td>
+                <td>排名词、目标关键词、排名位置、排名变化、搜索量/指数、竞争度、CPC、SERP 特性。</td>
+                <td>品牌词/非品牌词、产品词/方案词/问题词、搜索引擎、地域、设备、页面类型。</td>
+                <td>5118、爱站、站长之家、Semrush、Ahrefs、Similarweb。</td>
+                <td>适合做成“关键词表现”页：每个词绑定目标页面和优化建议，直接服务内容改写和新页面生成。</td>
+              </tr>
+              <tr>
+                <td><strong>收录与索引</strong></td>
+                <td>已收录、未收录、提交量、索引量、sitemap 状态、URL 检查、重复页、noindex。</td>
+                <td>页面、目录、页面类型、提交来源、异常原因、处理状态。</td>
+                <td>百度搜索资源平台、Google Search Console、站长之家、爱站。</td>
+                <td>对企业官网非常关键。建议用“收录状态 + 未收录重点页 + 促收录动作”表达，不只显示一个收录数量。</td>
+              </tr>
+              <tr>
+                <td><strong>抓取与可访问性</strong></td>
+                <td>抓取频次、抓取异常、robots、HTTP 状态码、死链、重定向链、站点地图解析错误。</td>
+                <td>URL、状态码、目录、最后抓取时间、搜索引擎 bot、严重程度。</td>
+                <td>百度搜索资源平台、Bing Webmaster Tools、Screaming Frog、Semrush Site Audit。</td>
+                <td>这是最容易自动化的 V1 能力。360智网可直接爬自己生成的官网，输出可执行的技术健康问题。</td>
+              </tr>
+              <tr>
+                <td><strong>页面 SEO 健康</strong></td>
+                <td>Title、Meta Description、H1、图片 alt、canonical、结构化数据、页面速度、移动端体验、Core Web Vitals。</td>
+                <td>页面、模板、问题类型、严重程度、预计影响、修复状态。</td>
+                <td>Semrush、Ahrefs Site Audit、Screaming Frog、Google Search Console。</td>
+                <td>应转化为“问题清单 + 一键修复/交给 AI 改写”。企业用户不想看术语，想知道哪个页面要改。</td>
+              </tr>
+              <tr>
+                <td><strong>内容与搜索意图</strong></td>
+                <td>长尾词、相关词、疑问词、高频需求、内容缺口、主题覆盖、可读性、页面意图匹配。</td>
+                <td>行业、产品线、用户问题、漏斗阶段、竞品覆盖、页面主题。</td>
+                <td>5118、Semrush、Ahrefs、Similarweb。</td>
+                <td>这与 360智网的企业知识库和 AI 建站能力强相关：把词和问题转成 FAQ、产品页、案例页、方案页。</td>
+              </tr>
+              <tr>
+                <td><strong>外链与权威度</strong></td>
+                <td>外链数、引用域名、锚文本、链接质量、丢失链接、反链差距、友链风险。</td>
+                <td>来源域名、目标页面、锚文本、链接类型、获得/丢失时间、竞品对比。</td>
+                <td>Ahrefs、Semrush、爱站、5118、站长之家。</td>
+                <td>企业官网 V1 可先弱化。可保留“外链概览/友情链接检测”入口，后续做高级 SEO 服务时再加深。</td>
+              </tr>
+              <tr>
+                <td><strong>竞品与市场</strong></td>
+                <td>竞品排名词、关键词差距、热门页面、流量估算、渠道结构、内容类型、AI 可见度。</td>
+                <td>竞品域名、关键词重合、页面目录、国家/地区、渠道、时间变化。</td>
+                <td>Semrush、Ahrefs、Similarweb、站长之家、5118。</td>
+                <td>适合做成付费增强：输入 3 个竞品域名，生成“我缺哪些词/页面/内容证据”的优化任务。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">国内产品</p>
+            <h2>国内 SEO 网站更像“站长工具箱”</h2>
+            <p>国内产品的特点是入口多、查询快、关键词和权重口径突出。用户常以“输入域名或关键词”开始，而不是先创建复杂项目。</p>
+          </div>
+          <span class="label">中文站长习惯</span>
+        </div>
+        <div class="product-grid">
+          <article class="product">
+            <div class="badge">百</div>
+            <div>
+              <h3>百度搜索资源平台</h3>
+              <p>官方站长平台，围绕百度搜索的资源提交、数据统计、搜索展现、优化维护展开。</p>
+              <ul>
+                <li>核心板块：快速抓取、普通收录、移动适配、死链提交、索引量、流量与关键词、抓取频次、抓取诊断、抓取异常、Robots、站点子链、站点属性、网站改版。</li>
+                <li>统计重点：站点在百度里的点展表现、页面 URL 维度、关键词维度、收录与抓取状态。</li>
+                <li>设计特点：官方工具目录式导航，登录后进入具体工具；对“提交、反馈、状态处理”强调明显。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">51</div>
+            <div>
+              <h3>5118</h3>
+              <p>大数据 SEO 与内容流量平台，关键词、排名、需求、内容生成和竞价商机都很重。</p>
+              <ul>
+                <li>核心板块：流量词库、行业词库、SEO 排名、引流、AI 工具、智能改写、API 商城。</li>
+                <li>统计重点：长尾词、搜索指数/趋势、排名监控、百度 PC/移动排名、360/神马/头条排名、网站历史排名、外链、收录、竞品网站。</li>
+                <li>设计特点：巨型功能菜单 + 热门功能入口 + 榜单数据；适合专业用户快速找到某个细分工具。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">爱</div>
+            <div>
+              <h3>爱站</h3>
+              <p>典型中文站长工具门户，SEO 综合查询、权重、关键词、收录、反链和友链工具齐全。</p>
+              <ul>
+                <li>核心板块：SEO 查询、权重查询、域名/IP 查询、爱站词云、API 接口、排行榜、客户端、网站统计。</li>
+                <li>统计重点：网站收录、权重、关键词排名、友情链接、备案、预计来路 IP、子域名权重排行、历史数据。</li>
+                <li>设计特点：多搜索引擎权重入口明显，工具清单直白，适合“查一个域名得一张体检单”。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">站</div>
+            <div>
+              <h3>站长之家工具</h3>
+              <p>老牌工具集合，近年把 GEO 排名、AI 曝光也放进 SEO 工具导航。</p>
+              <ul>
+                <li>核心板块：SEO 综合查询、GEO 排名查询、AI 曝光度、站长权重、关键词排名、竞品分析、关键词挖掘、收录查询、反链查询、测速监控。</li>
+                <li>统计重点：权重、关键词排名、竞争网站分析、关键词优化难度、关键词密度、Meta、Robots、死链、网页状态。</li>
+                <li>设计特点：工具宫格 + HOT/NEW 标识 + 相关功能分组；入口清晰，产品深度分散在各工具页。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">国外产品</p>
+            <h2>国外 SEO 网站更像“项目化增长工作台”</h2>
+            <p>国外产品通常把域名当成项目，先给总览，再用左侧导航进入关键词、页面、外链、技术审计、竞品和报告。它们强调可持续监控，而不是一次性查询。</p>
+          </div>
+          <span class="label">项目工作台</span>
+        </div>
+        <div class="product-grid">
+          <article class="product">
+            <div class="badge">G</div>
+            <div>
+              <h3>Google Search Console</h3>
+              <p>官方搜索表现与索引平台，所有指标都围绕 Google Search 的真实展现和点击。</p>
+              <ul>
+                <li>核心板块：Performance、URL Inspection、Page Indexing、Sitemaps、Core Web Vitals、Links、Enhancements。</li>
+                <li>统计重点：Clicks、Impressions、CTR、Average position；维度为 Queries、Pages、Countries、Devices、Search appearance、Dates。</li>
+                <li>设计特点：图表 + 表格是主体，顶部时间和搜索类型筛选，维度 tab 明确；偏真实数据，不提供竞品估算。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">B</div>
+            <div>
+              <h3>Bing Webmaster Tools</h3>
+              <p>微软的站长平台，除了搜索表现，也把 Site Explorer、Backlinks、Keyword Research、Site Scan 做得更像 SEO 套件。</p>
+              <ul>
+                <li>核心板块：Site Explorer、Sitemaps、URL Submission、Backlinks、Keyword Research、SEO Reports、Site Scan。</li>
+                <li>统计重点：点击、展现、页面、关键词、反链、站点扫描问题、URL 健康状态。</li>
+                <li>设计特点：官方站长工具与 SEO/GEO 工具融合，强调“一站式检查 URL SEO 状态和健康度”。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">S</div>
+            <div>
+              <h3>Semrush</h3>
+              <p>全栈 SEO SaaS，强在项目 dashboard、竞品分析、关键词、外链、技术审计和自动报告。</p>
+              <ul>
+                <li>核心板块：SEO Dashboard、Keyword Research、Content Optimization、Link Building、Rank Tracking、Technical SEO、Competitive Analysis、Local SEO。</li>
+                <li>统计重点：Organic Rankings、Position Tracking、Site Health、Errors/Warnings/Notices、Backlink、Keyword Gap、On Page SEO Ideas。</li>
+                <li>设计特点：先给项目概览和待办，再进入工具；问题优先级清楚，适合团队和代理商形成周期报告。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">A</div>
+            <div>
+              <h3>Ahrefs</h3>
+              <p>以 Site Explorer 和外链/关键词数据库见长，近年也强化 AI 可见度、Web Analytics 和 Bot Analytics。</p>
+              <ul>
+                <li>核心板块：Dashboard、Site Explorer、Keywords Explorer、Site Audit、Rank Tracker、GSC Insights、Content Explorer、Web Analytics、Bot Analytics。</li>
+                <li>统计重点：Top Pages、Organic Keywords、Backlinks、Referring Domains、Content Gap、Traffic Value、Rank Change、AI Answers visibility。</li>
+                <li>设计特点：一个域名输入框进入深度分析；左侧模块非常稳定，表格和筛选器承载大量数据。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">SF</div>
+            <div>
+              <h3>Screaming Frog SEO Spider</h3>
+              <p>技术 SEO 爬虫工具，适合专业人员抓取整站，发现页面级技术问题。</p>
+              <ul>
+                <li>核心板块：Internal、External、Response Codes、Page Titles、Meta Description、H1/H2、Images、Canonicals、Structured Data、Custom Extraction。</li>
+                <li>统计重点：状态码、重定向链、缺失标题/描述/alt、重复内容、链接深度、锚文本、AMP、可访问性、结构化数据。</li>
+                <li>设计特点：强表格、强过滤、强导出，界面不“漂亮”，但对工程化排查非常高效。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="product">
+            <div class="badge">SW</div>
+            <div>
+              <h3>Similarweb</h3>
+              <p>偏市场和竞品流量情报，把 SEO 放在整体流量、关键词、渠道和竞品视角下看。</p>
+              <ul>
+                <li>核心板块：Website Traffic Checker、SEO Overview、Website Keywords、Keyword Gap、Search Competitors、Backlinks。</li>
+                <li>统计重点：访问量估算、渠道结构、自然/付费关键词、竞争重合、关键词缺口、搜索广告、推荐域名。</li>
+                <li>设计特点：更像商业情报仪表盘，适合老板和市场团队看“我和竞品差在哪”。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">设计模式</p>
+            <h2>SEO 页面通常怎么设计</h2>
+            <p>成熟 SEO 产品不是把指标随意堆在一起，而是使用固定的信息架构：入口、总览、维度下钻、问题清单、报告导出。</p>
+          </div>
+          <span class="label">页面结构</span>
+        </div>
+        <div class="design-map">
+          <div class="wireframe">
+            <div class="screen" aria-label="SEO 页面结构示意">
+              <nav class="side-nav">
+                <b>SEO 统计</b>
+                <span class="active">总览</span>
+                <span>关键词</span>
+                <span>页面表现</span>
+                <span>收录抓取</span>
+                <span>页面健康</span>
+                <span>竞品词库</span>
+                <span>报告</span>
+              </nav>
+              <div class="screen-main">
+                <div class="toolbar">
+                  <b>官网 SEO 总览</b>
+                  <span>近 28 天 · 百度 / Google</span>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-card"><span>搜索点击</span><b>1,842</b></div>
+                  <div class="mini-card"><span>展现</span><b>68K</b></div>
+                  <div class="mini-card"><span>平均 CTR</span><b>2.7%</b></div>
+                  <div class="mini-card"><span>已收录</span><b>31/42</b></div>
+                </div>
+                <div class="chart">
+                  <div class="bars">
+                    <i style="height: 46%"></i>
+                    <i style="height: 58%"></i>
+                    <i style="height: 54%"></i>
+                    <i style="height: 72%"></i>
+                    <i style="height: 66%"></i>
+                    <i style="height: 86%"></i>
+                    <i style="height: 78%"></i>
+                  </div>
+                </div>
+                <div class="issue-row"><span class="sev high">严重</span><b>产品服务页 Title 重复</b><span>8 页</span></div>
+                <div class="issue-row"><span class="sev mid">警告</span><b>图片缺少 alt 描述</b><span>19 张</span></div>
+                <div class="issue-row"><span class="sev low">提示</span><b>FAQ 页面可补问题词</b><span>12 个</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="adopt-grid">
+            <article class="tile">
+              <span class="tagline">入口</span>
+              <h3>域名 / 项目先行</h3>
+              <p>几乎所有 SEO 工具都以“输入域名、选择项目、选择时间范围”开始。360智网可以默认绑定当前官网，无需用户再次理解域名。</p>
+            </article>
+            <article class="tile">
+              <span class="tagline">总览</span>
+              <h3>KPI + 趋势 + 问题</h3>
+              <p>首屏不要塞满表格，先回答搜索有没有增长、收录有没有问题、哪些修复最急。</p>
+            </article>
+            <article class="tile">
+              <span class="tagline">下钻</span>
+              <h3>关键词和页面双轴</h3>
+              <p>关键词解释“用户怎么搜”，页面解释“流量落到哪里”。成熟产品都会在两条轴之间来回切换。</p>
+            </article>
+            <article class="tile">
+              <span class="tagline">诊断</span>
+              <h3>问题必须分级</h3>
+              <p>Semrush、Ahrefs、Screaming Frog 都会区分严重程度。给企业用户时，还要翻译成业务语言。</p>
+            </article>
+            <article class="tile">
+              <span class="tagline">交互</span>
+              <h3>筛选、排序、对比、导出</h3>
+              <p>表格是 SEO 产品的核心部件。时间对比、搜索引擎筛选、页面类型筛选和导出报告都很常见。</p>
+            </article>
+            <article class="tile">
+              <span class="tagline">动作</span>
+              <h3>从报告跳到修复</h3>
+              <p>360智网的优势不是只展示问题，而是可以把问题直接交给 AI 编辑助手、企业知识库和发布流程处理。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">功能板块</p>
+            <h2>建议 360智网 SEO 统计这样拆</h2>
+            <p>第一版要少而准。客户最需要的不是专业 SEO 操作台，而是知道“我的官网有没有被收录、哪些词有机会、哪些页面要改”。</p>
+          </div>
+          <span class="label">产品建议</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>板块</th>
+                <th>首屏展示</th>
+                <th>详细字段</th>
+                <th>推荐动作</th>
+                <th>优先级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SEO 总览</strong></td>
+                <td>SEO 健康分、搜索点击、展现、CTR、平均排名、已收录页面、待处理问题。</td>
+                <td>时间范围、搜索引擎、同比/环比、问题严重程度、最近扫描时间。</td>
+                <td>生成“本周 SEO 待办”，按影响排序。</td>
+                <td><span class="chip">P0</span></td>
+              </tr>
+              <tr>
+                <td><strong>关键词表现</strong></td>
+                <td>关键词排行、排名变化、点击/展现、目标页面、机会词。</td>
+                <td>关键词意图、搜索量/指数、CTR、平均排名、品牌词/非品牌词、产品词/问题词。</td>
+                <td>把低 CTR 高展现词推给标题改写；把有展现无页面词推给新页面/FAQ。</td>
+                <td><span class="chip">P0</span></td>
+              </tr>
+              <tr>
+                <td><strong>页面表现</strong></td>
+                <td>页面点击排行、入口页、未收录重点页、页面 SEO 分。</td>
+                <td>Title、Description、H1、字数、alt、结构化数据、收录状态、对应关键词。</td>
+                <td>页面级“一键优化”：标题、描述、FAQ、图片 alt、内链建议。</td>
+                <td><span class="chip">P0</span></td>
+              </tr>
+              <tr>
+                <td><strong>收录与抓取</strong></td>
+                <td>已收录/未收录、sitemap 状态、robots 状态、抓取异常、死链。</td>
+                <td>URL、状态码、最后扫描时间、异常原因、是否在 sitemap、是否 noindex。</td>
+                <td>提交 sitemap、生成 robots 建议、修复 404/重定向、补内链。</td>
+                <td><span class="chip">P0</span></td>
+              </tr>
+              <tr>
+                <td><strong>页面健康检查</strong></td>
+                <td>严重问题、警告问题、提示问题、模板级问题。</td>
+                <td>重复标题、标题过长/过短、缺少描述、图片 alt、canonical、移动端、Core Web Vitals。</td>
+                <td>把同类模板问题合并处理，避免一页一页修。</td>
+                <td><span class="chip">P1</span></td>
+              </tr>
+              <tr>
+                <td><strong>词库与内容机会</strong></td>
+                <td>长尾词、疑问词、竞品覆盖词、未覆盖主题。</td>
+                <td>搜索量、竞争度、相关问题、当前覆盖页面、建议页面类型。</td>
+                <td>生成 FAQ、产品页小节、案例页、行业方案页。</td>
+                <td><span class="chip">P1</span></td>
+              </tr>
+              <tr>
+                <td><strong>竞品对比</strong></td>
+                <td>竞品域名、共同关键词、我方缺失关键词、竞品热门页面。</td>
+                <td>排名差距、页面类型、内容长度、外链情况、流量估算。</td>
+                <td>输出“对标页面清单”和“需要补的内容证据”。</td>
+                <td><span class="chip">P2</span></td>
+              </tr>
+              <tr>
+                <td><strong>外链与权威</strong></td>
+                <td>引用域名、外链数、丢失链接、友链风险。</td>
+                <td>来源域名、锚文本、目标页、链接类型、权威度、获得/丢失时间。</td>
+                <td>先作为高级报告，不放在普通企业用户的首屏。</td>
+                <td><span class="chip">P2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">落地路线</p>
+            <h2>第一版应该做“轻量 SEO 闭环”</h2>
+            <p>如果直接照搬 Semrush 或 Ahrefs，会太重。360智网的优势是 AI 建站和页面编辑能力，所以 SEO 统计应该更像“官网健康体检 + 可执行任务”。</p>
+          </div>
+          <span class="label">MVP</span>
+        </div>
+        <div class="mvp">
+          <aside class="mvp-aside">
+            <b>V1</b>
+            <span>先把客户最关心、也最容易自动化的部分做扎实。</span>
+          </aside>
+          <div class="mvp-steps">
+            <div class="step">
+              <strong>Step 01</strong>
+              <b>整站扫描</b>
+              <span>抓取当前官网所有页面，检查状态码、title、description、h1、alt、canonical、sitemap、robots。</span>
+            </div>
+            <div class="step">
+              <strong>Step 02</strong>
+              <b>收录体检</b>
+              <span>记录 sitemap 页面数、重点页面是否可抓取；绑定百度/Google 后再补真实收录和搜索表现。</span>
+            </div>
+            <div class="step">
+              <strong>Step 03</strong>
+              <b>关键词机会</b>
+              <span>从企业资料、产品、案例、FAQ 抽取种子词，再扩展产品词、方案词、问题词。</span>
+            </div>
+            <div class="step">
+              <strong>Step 04</strong>
+              <b>AI 修复</b>
+              <span>把问题转成任务：改标题、补描述、加 FAQ、补图片 alt、补内链、生成新页面草稿。</span>
+            </div>
+          </div>
+        </div>
+        <div class="note">关键取舍：SEO 统计不应该和访问统计混成一页。访问统计回答“用户来了没有”，SEO 统计回答“搜索引擎是否能发现我、展示我、让用户点我”。GEO 统计再回答“AI 是否理解、引用、推荐我”。</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">产品策略</p>
+            <h2>哪些做法最值得借鉴</h2>
+            <p>把竞品能力转成 360智网可用的产品原则，避免做成只有专业 SEO 才看得懂的复杂后台。</p>
+          </div>
+          <span class="label">采用 / 暂缓</span>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>建议立即采用</h3>
+            <ul>
+              <li>采用 Google Search Console 的“指标 + 维度 tab”结构：点击、展现、CTR、平均排名，再按关键词/页面拆。</li>
+              <li>采用 Semrush 的问题分级：严重、警告、提示，并默认按影响排序。</li>
+              <li>采用国内站长工具的中文命名：SEO 总览、关键词表现、页面表现、收录抓取、页面健康。</li>
+              <li>采用 5118 的“问题词/长尾词/需求图谱”思路，但输出成内容任务，不做复杂词库迷宫。</li>
+              <li>采用 Screaming Frog 的技术扫描维度，但呈现成“可修复问题”，而不是原始爬虫表。</li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>建议暂缓或放到高级版</h3>
+            <ul>
+              <li>暂缓重型外链库。外链数据成本高，普通企业官网短期也未必能行动。</li>
+              <li>暂缓复杂竞品流量估算。没有稳定数据源时，容易给出看似精确但不可信的数。</li>
+              <li>暂缓多搜索引擎全量排名监控。先从百度/Google 的官方绑定或少量目标词开始。</li>
+              <li>暂缓把 GEO 与 SEO 完全混在一起。可以互相引用，但导航和指标体系要分清。</li>
+              <li>暂缓“大而全工具箱”设计。360智网用户更需要任务流，而不是站长工具站。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">参考来源</p>
+            <h2>调研链接</h2>
+            <p>部分产品后台需要登录才能查看完整界面，因此本报告基于官网、帮助文档、公开工具入口和可检索页面进行归纳。</p>
+          </div>
+        </div>
+        <div class="source-grid">
+          <article class="source-card">
+            <b>百度搜索资源平台</b>
+            <p><a href="https://ziyuan.baidu.com/dashboard/" target="_blank">站点信息与工具目录</a>、<a href="https://ziyuan.baidu.com/college/articleinfo?id=2312" target="_blank">流量来源说明</a>、<a href="https://ziyuan.baidu.com/college/articleinfo?id=3170" target="_blank">平台工具解读</a>。</p>
+          </article>
+          <article class="source-card">
+            <b>国内第三方站长工具</b>
+            <p><a href="https://www.5118.com/" target="_blank">5118</a>、<a href="https://www.5118.com/tutorials" target="_blank">5118 新手手册</a>、<a href="https://www.aizhan.com/" target="_blank">爱站</a>、<a href="https://tool.chinaz.com/" target="_blank">站长之家工具</a>。</p>
+          </article>
+          <article class="source-card">
+            <b>Google Search Console</b>
+            <p><a href="https://support.google.com/webmasters/answer/7576553?hl=en" target="_blank">Performance report</a>、<a href="https://support.google.com/webmasters/answer/7440203?hl=en-GB" target="_blank">Page indexing</a>、<a href="https://support.google.com/webmasters/answer/9205520?hl=en" target="_blank">Core Web Vitals</a>、<a href="https://support.google.com/webmasters/answer/7451001?hl=en-GB" target="_blank">Sitemaps</a>。</p>
+          </article>
+          <article class="source-card">
+            <b>Bing Webmaster Tools</b>
+            <p><a href="https://www.bing.com/webmasters/about" target="_blank">产品介绍</a>、<a href="https://www.bing.com/webmasters/help/" target="_blank">Help Center</a>、<a href="https://www.bing.com/webmasters/help/site-explorer-c680da37" target="_blank">Site Explorer</a>。</p>
+          </article>
+          <article class="source-card">
+            <b>Semrush / Ahrefs</b>
+            <p><a href="https://www.semrush.com/features/" target="_blank">Semrush Features</a>、<a href="https://www.semrush.com/kb/806-seo-toolkit" target="_blank">SEO Toolkit</a>、<a href="https://www.semrush.com/features/site-audit/" target="_blank">Site Audit</a>、<a href="https://ahrefs.com/site-explorer" target="_blank">Ahrefs Site Explorer</a>、<a href="https://ahrefs.com/webmaster-tools/" target="_blank">Ahrefs Webmaster Tools</a>。</p>
+          </article>
+          <article class="source-card">
+            <b>技术审计与竞品情报</b>
+            <p><a href="https://www.screamingfrog.co.uk/seo-spider/?lang=en" target="_blank">Screaming Frog SEO Spider</a>、<a href="https://www.similarweb.com/corp/search/keyword-research/" target="_blank">Similarweb Keyword Research</a>、<a href="https://www.similarweb.com/website/" target="_blank">Similarweb Website Traffic Checker</a>。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

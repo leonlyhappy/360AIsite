@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEO 优化交付报告</title>
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --paper: #ffffff;
+      --ink: #07142f;
+      --muted: #65748c;
+      --line: #dfe8f5;
+      --soft: #f1f6ff;
+      --blue: #2168f3;
+      --cyan: #0b91b2;
+      --green: #16a36a;
+      --amber: #d98a00;
+      --red: #d92d20;
+      --shadow: 0 18px 50px rgba(21, 49, 94, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #fbfdff 0, #f6f9ff 340px, var(--bg) 100%),
+        var(--bg);
+      font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1180px, calc(100vw - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(223, 232, 245, .82);
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, #27d94f, #10b981 58%, #078f67);
+      box-shadow: 0 12px 24px rgba(16, 185, 129, .22);
+    }
+
+    .brand strong {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .brand strong span {
+      color: #11ad5a;
+      font-size: 19px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8fbff;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .top-nav a {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #41516c;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .top-nav a:first-child {
+      color: var(--blue);
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(33, 104, 243, .1);
+    }
+
+    .hero {
+      padding: 46px 0 24px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr);
+      gap: 24px;
+      align-items: stretch;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 16px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      margin: 0;
+      color: #40506a;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .report-meta {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      padding: 20px;
+      border: 1px solid #dbe8ff;
+      border-radius: 16px;
+      background: #f7fbff;
+    }
+
+    .report-meta div {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5eefb;
+      font-size: 13px;
+    }
+
+    .report-meta div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .report-meta span {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .report-meta b {
+      font-weight: 900;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .summary-card {
+      min-height: 134px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(21, 49, 94, .05);
+    }
+
+    .summary-card span,
+    .summary-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin: 12px 0 8px;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .summary-card.good strong { color: var(--green); }
+    .summary-card.blue strong { color: var(--blue); }
+    .summary-card.amber strong { color: var(--amber); }
+
+    .section {
+      margin: 22px 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 14px 34px rgba(21, 49, 94, .055);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 6px;
+      font-size: 28px;
+      line-height: 1.22;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: #eef5ff;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .structure-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+    }
+
+    .structure-item em {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--blue);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .structure-item b,
+    .structure-item span {
+      display: block;
+    }
+
+    .structure-item b {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .structure-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .compare-col {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+
+    .compare-col.after {
+      border-color: #cfe2ff;
+      background: #f7fbff;
+    }
+
+    .compare-col h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .compare-col ul,
+    .check-list,
+    .next-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .compare-col li,
+    .check-list li,
+    .next-list li {
+      position: relative;
+      padding-left: 20px;
+      color: #40506a;
+      font-size: 14px;
+    }
+
+    .compare-col li + li,
+    .check-list li + li,
+    .next-list li + li { margin-top: 8px; }
+
+    .compare-col li:before,
+    .check-list li:before,
+    .next-list li:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .compare-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #53647d;
+      background: #f5f8fd;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    td { color: #33445f; }
+
+    tr:last-child td { border-bottom: 0; }
+
+    td strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: #eef5ff;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .pill.good { color: var(--green); background: #eaf8f1; }
+    .pill.warn { color: var(--amber); background: #fff6e4; }
+    .pill.risk { color: var(--red); background: #fff0ed; }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfdff;
+    }
+
+    .module-card h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .module-card p {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .field-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .field-tags span {
+      padding: 5px 8px;
+      border: 1px solid #dbe8ff;
+      border-radius: 8px;
+      color: #385071;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .method-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .method-card h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .method-card dl {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+    }
+
+    .method-card div {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f7faff;
+    }
+
+    .method-card dt {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .method-card dd {
+      margin: 0;
+      color: #30415c;
+      font-size: 13px;
+    }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .file-card {
+      padding: 18px;
+      border: 1px solid #dbe8ff;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f7fbff, #fff);
+    }
+
+    .file-card code {
+      display: inline-flex;
+      max-width: 100%;
+      margin-bottom: 10px;
+      padding: 5px 8px;
+      overflow-wrap: anywhere;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #edf5ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .file-card b,
+    .file-card span {
+      display: block;
+    }
+
+    .file-card b {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .file-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .score-panel {
+      display: grid;
+      place-items: center;
+      min-height: 250px;
+      padding: 24px;
+      border: 1px solid #dbe8ff;
+      border-radius: 18px;
+      background: #f7fbff;
+      text-align: center;
+    }
+
+    .score-ring {
+      display: grid;
+      place-items: center;
+      width: 168px;
+      height: 168px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 58%, transparent 59%),
+        conic-gradient(var(--blue) 0 82%, #dfe8f5 82% 100%);
+      box-shadow: inset 0 0 0 1px #dbe8ff;
+    }
+
+    .score-ring strong {
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    .score-panel p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .evidence-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .evidence-list div {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 78px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .evidence-list span,
+    .evidence-list small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .evidence-list b {
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin: 26px 0 46px;
+      padding: 18px 22px;
+      border: 1px solid #dbe8ff;
+      border-radius: 18px;
+      color: #40506a;
+      background: #f7fbff;
+      font-size: 14px;
+    }
+
+    .print-tip {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .topbar-inner,
+      .section-head { align-items: start; }
+
+      .topbar-inner,
+      .section-head,
+      .hero-card,
+      .compare,
+      .evidence-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner { display: grid; }
+      .top-nav { width: 100%; }
+      .summary-grid,
+      .structure-grid,
+      .module-grid,
+      .method-grid,
+      .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compare-arrow { min-height: 44px; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: min(100vw - 28px, 1180px); }
+      .hero { padding-top: 26px; }
+      .hero-card,
+      .section { padding: 20px; border-radius: 16px; }
+      .summary-grid,
+      .structure-grid,
+      .module-grid,
+      .method-grid,
+      .file-grid { grid-template-columns: 1fr; }
+      .report-meta div,
+      .method-card div,
+      .evidence-list div { grid-template-columns: 1fr; }
+      .section-head h2 { font-size: 24px; }
+      .score-ring { width: 148px; height: 148px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar { position: static; }
+      .top-nav { display: none; }
+      .section,
+      .hero-card,
+      .summary-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <strong>360<span>智网</span></strong>
+      </a>
+      <nav class="top-nav" aria-label="报告导航">
+        <a href="#overview">报告结构</a>
+        <a href="#architecture">频道页面</a>
+        <a href="#modules">板块字段</a>
+        <a href="#files">AI 可读文件</a>
+        <a href="#evidence">效果证据</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="top">
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">GEO Optimization Delivery Report</p>
+          <h1>GEO 优化交付报告</h1>
+          <p class="hero-lead">这份报告用于向客户说明：我们不是简单改了几段文案，而是围绕“让搜索引擎和大模型更容易理解、抓取、引用、推荐官网”做了一整套结构化优化。</p>
+        </div>
+        <aside class="report-meta" aria-label="报告基本信息">
+          <div><span>客户名称</span><b>深圳市东星制冷机电有限公司</b></div>
+          <div><span>官网域名</span><b>www.dongxing-sz.com</b></div>
+          <div><span>交付周期</span><b>2026-05-24 至 2026-06-03</b></div>
+          <div><span>报告版本</span><b>GEO 交付版 V1.0</b></div>
+          <div><span>说明</span><b>示例数据可替换为真实项目数据</b></div>
+        </aside>
+      </div>
+
+      <div class="summary-grid" aria-label="核心结果">
+        <article class="summary-card blue">
+          <span>GEO 健康分</span>
+          <strong>62 → 82</strong>
+          <small>页面结构、问答覆盖、实体证据均有提升</small>
+        </article>
+        <article class="summary-card good">
+          <span>页面与频道</span>
+          <strong>5 → 8</strong>
+          <small>补齐产品、方案、案例、FAQ 等承接页面</small>
+        </article>
+        <article class="summary-card amber">
+          <span>结构化字段</span>
+          <strong>42 项</strong>
+          <small>企业、产品、案例、FAQ、可信证据统一入库</small>
+        </article>
+        <article class="summary-card blue">
+          <span>AI 可读文件</span>
+          <strong>6 类</strong>
+          <small>帮助搜索与大模型快速理解站点内容</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / 报告结构</p>
+          <h2>客户版报告建议分成这 8 个板块</h2>
+          <p>报告第一屏先讲结果，中间讲“我们做了什么”，后面讲证据和后续计划。这样客户既能看懂，也能感知到你们做的是一套专业工程。</p>
+        </div>
+        <span class="label">客户可读</span>
+      </div>
+      <div class="structure-grid">
+        <article class="structure-item"><em>1</em><b>优化结论</b><span>一句话说明 GEO 要解决什么，以及本次优化带来的总体提升。</span></article>
+        <article class="structure-item"><em>2</em><b>频道与页面</b><span>呈现新增、合并、改名、重排的页面和频道，让客户看到站点结构升级。</span></article>
+        <article class="structure-item"><em>3</em><b>页面板块</b><span>按首页、产品页、方案页、案例页、FAQ 页说明新增了哪些模块。</span></article>
+        <article class="structure-item"><em>4</em><b>字段迭代</b><span>把“改文案”拆成实体、产品、场景、证据、问答、转化字段的系统优化。</span></article>
+        <article class="structure-item"><em>5</em><b>AI 可读文件</b><span>说明根目录文件、结构化数据、sitemap、robots、llms 等分别服务什么目标。</span></article>
+        <article class="structure-item"><em>6</em><b>发布验证</b><span>告诉客户哪些内容已经发布、哪些已经被检测、哪些还在等待域名或收录。</span></article>
+        <article class="structure-item"><em>7</em><b>效果证据</b><span>用得分、页面覆盖、抓取日志、问答测试和字段覆盖率证明优化有效。</span></article>
+        <article class="structure-item"><em>8</em><b>后续计划</b><span>给出下个周期继续优化的路线，让客户看到不是一次性结束。</span></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / 交付结论</p>
+          <h2>把官网从“展示型页面”升级为“AI 可理解的企业知识资产”</h2>
+          <p>这部分建议放在报告前半段，给客户一个明确判断：我们优化的不只是页面外观，而是官网的信息组织方式。</p>
+        </div>
+        <span class="label">建议放首页</span>
+      </div>
+      <div class="compare">
+        <article class="compare-col">
+          <h3>优化前的问题</h3>
+          <ul>
+            <li>页面频道偏展示型，产品、方案、案例、FAQ 的承接关系不够清楚。</li>
+            <li>产品参数、应用场景、选型问题、资质证据散落在不同页面中。</li>
+            <li>大模型抓取页面后，难以快速判断“企业是谁、能做什么、有什么证据”。</li>
+            <li>部分页面缺少 Title、Description、图片 alt、FAQ Schema 等可理解信号。</li>
+          </ul>
+        </article>
+        <div class="compare-arrow">→</div>
+        <article class="compare-col after">
+          <h3>优化后的状态</h3>
+          <ul>
+            <li>重新组织企业官网频道，把产品、解决方案、案例、FAQ 形成清晰内容链路。</li>
+            <li>把企业知识库字段写入页面模块，让企业能力、产品参数、案例证据可被机器读取。</li>
+            <li>增加 AI 可读文件和结构化数据，帮助搜索引擎与大模型快速理解官网。</li>
+            <li>建立 GEO 分数、页面问题、AI Bot 抓取、问答覆盖的持续迭代闭环。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / 频道与页面改造</p>
+          <h2>先让客户看到：网站结构确实被重新梳理过</h2>
+          <p>这个表格适合展示“增加了哪些页面、调整了哪些频道、每个页面承担什么 GEO 任务”。</p>
+        </div>
+        <span class="label">信息架构</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>频道/页面</th>
+              <th>本次动作</th>
+              <th>主要新增内容</th>
+              <th>GEO 价值</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>首页</strong>/</td>
+              <td>重排首屏与核心能力模块</td>
+              <td>企业定位、核心产品、服务流程、可信背书、常见问题入口。</td>
+              <td>让大模型快速识别企业主体、行业、主营能力和可信证据。</td>
+              <td><span class="pill good">已优化</span></td>
+            </tr>
+            <tr>
+              <td><strong>产品中心</strong>/products</td>
+              <td>新增产品分类与参数模块</td>
+              <td>产品型号、适用场景、技术参数、选型条件、售后服务。</td>
+              <td>提升产品词、型号词、采购问题词的承接能力。</td>
+              <td><span class="pill good">已优化</span></td>
+            </tr>
+            <tr>
+              <td><strong>解决方案</strong>/solutions</td>
+              <td>新增行业方案页面</td>
+              <td>行业痛点、解决路径、适配产品、交付流程、项目收益。</td>
+              <td>回答“某行业如何解决某问题”的 AI 问答意图。</td>
+              <td><span class="pill good">已新增</span></td>
+            </tr>
+            <tr>
+              <td><strong>客户案例</strong>/cases</td>
+              <td>新增案例承接页</td>
+              <td>客户行业、项目背景、使用产品、实施过程、结果证据。</td>
+              <td>增强大模型对企业真实服务能力的信任判断。</td>
+              <td><span class="pill good">已新增</span></td>
+            </tr>
+            <tr>
+              <td><strong>FAQ</strong>/faq</td>
+              <td>新增问答页面</td>
+              <td>选型、定制、报价、交期、售后、维护、节能问题。</td>
+              <td>直接覆盖 AI 搜索中的问答型、比较型、采购型问题。</td>
+              <td><span class="pill warn">待发布</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / 页面板块与字段</p>
+          <h2>把“做了很多事”拆成客户能理解的模块清单</h2>
+          <p>每个板块都要说明它解决什么问题、增加了哪些字段、对 GEO 有什么用。</p>
+        </div>
+        <span class="label">内容工程</span>
+      </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <h3>企业实体识别板块</h3>
+          <p>让大模型知道公司是谁、属于什么行业、主要服务哪些客户。</p>
+          <div class="field-tags"><span>企业全称</span><span>品牌简称</span><span>行业定位</span><span>服务区域</span><span>核心资质</span></div>
+        </article>
+        <article class="module-card">
+          <h3>产品参数板块</h3>
+          <p>把产品从普通介绍改成可比较、可引用、可回答采购问题的信息结构。</p>
+          <div class="field-tags"><span>产品型号</span><span>制冷量</span><span>温控范围</span><span>适用工况</span><span>选型条件</span></div>
+        </article>
+        <article class="module-card">
+          <h3>行业方案板块</h3>
+          <p>把“能做什么”转换成“面对某行业问题如何解决”。</p>
+          <div class="field-tags"><span>行业场景</span><span>客户痛点</span><span>方案路径</span><span>适配产品</span><span>交付成果</span></div>
+        </article>
+        <article class="module-card">
+          <h3>案例证据板块</h3>
+          <p>补充真实项目证据，提高搜索引擎与大模型对企业能力的信任度。</p>
+          <div class="field-tags"><span>客户行业</span><span>项目背景</span><span>解决过程</span><span>效果指标</span><span>交付周期</span></div>
+        </article>
+        <article class="module-card">
+          <h3>FAQ 问答板块</h3>
+          <p>直接覆盖客户会问、大模型会总结、搜索引擎会抓取的问题。</p>
+          <div class="field-tags"><span>问题意图</span><span>直接答案</span><span>补充依据</span><span>关联页面</span><span>转化入口</span></div>
+        </article>
+        <article class="module-card">
+          <h3>可信背书板块</h3>
+          <p>用资质、专利、客户、备案、服务流程作为 AI 推荐时的可信信号。</p>
+          <div class="field-tags"><span>资质认证</span><span>荣誉奖项</span><span>合作客户</span><span>备案信息</span><span>售后承诺</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">05 / 字段级迭代方法</p>
+          <h2>让客户理解：每个字段不是随便填，而是按 GEO 方法改过</h2>
+          <p>这部分是报告的专业感来源。建议把“原始问题、迭代方式、最终用途”固定成三段式。</p>
+        </div>
+        <span class="label">方法论</span>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>企业实体字段 <span class="pill">Entity</span></h3>
+          <dl>
+            <div><dt>原始问题</dt><dd>企业名称、品牌简称、行业定位和服务范围分散，AI 不容易归纳。</dd></div>
+            <div><dt>迭代方式</dt><dd>统一企业全称、简称、主营业务、服务区域、资质背书，并写入首页和 AI 可读文件。</dd></div>
+            <div><dt>最终用途</dt><dd>帮助大模型在回答“这家公司是谁、做什么、是否可信”时有稳定依据。</dd></div>
+          </dl>
+        </article>
+        <article class="method-card">
+          <h3>产品能力字段 <span class="pill good">Product</span></h3>
+          <dl>
+            <div><dt>原始问题</dt><dd>产品介绍偏营销化，缺少参数、工况、适配范围和选型条件。</dd></div>
+            <div><dt>迭代方式</dt><dd>补充型号、参数、应用场景、定制能力、交付条件，并按产品页模块展示。</dd></div>
+            <div><dt>最终用途</dt><dd>提升产品词、型号词、采购词和比较词的页面承接能力。</dd></div>
+          </dl>
+        </article>
+        <article class="method-card">
+          <h3>案例证据字段 <span class="pill warn">Evidence</span></h3>
+          <dl>
+            <div><dt>原始问题</dt><dd>案例只说明“做过”，没有呈现客户场景、问题和结果证据。</dd></div>
+            <div><dt>迭代方式</dt><dd>按行业、痛点、方案、产品、结果、时间线六类字段补齐案例结构。</dd></div>
+            <div><dt>最终用途</dt><dd>让 AI 推荐时能引用真实服务场景，而不是只引用企业自我介绍。</dd></div>
+          </dl>
+        </article>
+        <article class="method-card">
+          <h3>问答覆盖字段 <span class="pill">FAQ</span></h3>
+          <dl>
+            <div><dt>原始问题</dt><dd>客户常见采购问题没有独立承接页面，AI 问答时容易缺信息。</dd></div>
+            <div><dt>迭代方式</dt><dd>从产品、案例、售后、报价、交期、定制等意图生成问答字段。</dd></div>
+            <div><dt>最终用途</dt><dd>覆盖“怎么选、多少钱、多久交付、是否支持定制”等高频 AI 搜索问题。</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">06 / 后端与根目录文件</p>
+          <h2>把技术交付翻译成客户听得懂的“AI 可读文件包”</h2>
+          <p>客户不一定关心文件格式，但会关心这些文件让官网更容易被抓取、理解和引用。</p>
+        </div>
+        <span class="label">技术可解释</span>
+      </div>
+      <div class="file-grid">
+        <article class="file-card">
+          <code>/llms.txt</code>
+          <b>大模型入口说明文件</b>
+          <span>用简洁文本告诉 AI 爬虫：这个网站是谁、核心页面有哪些、优先读取哪些内容。</span>
+        </article>
+        <article class="file-card">
+          <code>/ai-context.md</code>
+          <b>企业上下文摘要</b>
+          <span>沉淀企业定位、主营产品、行业场景、服务能力和可信证据，方便大模型快速理解。</span>
+        </article>
+        <article class="file-card">
+          <code>/geo-sitemap.json</code>
+          <b>AI 可读页面地图</b>
+          <span>把页面 URL、页面主题、核心实体、关联 FAQ、更新时间整理成结构化文件。</span>
+        </article>
+        <article class="file-card">
+          <code>/sitemap.xml</code>
+          <b>搜索与 AI 爬虫发现文件</b>
+          <span>告诉搜索引擎和爬虫站点有哪些页面，哪些页面更新过，帮助提升发现效率。</span>
+        </article>
+        <article class="file-card">
+          <code>/robots.txt</code>
+          <b>爬虫访问规则文件</b>
+          <span>声明哪些页面允许抓取，并挂载 sitemap 入口，避免重点页面被误拦截。</span>
+        </article>
+        <article class="file-card">
+          <code>Schema / JSON-LD</code>
+          <b>结构化数据标记</b>
+          <span>在页面中标注 Organization、Product、FAQ、Breadcrumb 等结构，提升机器理解能力。</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">07 / 发布与验证清单</p>
+          <h2>告诉客户：不是写完就结束，而是已经做过检查</h2>
+          <p>这个板块可以把内部 QA、发布检查、抓取检查转换成客户看得懂的交付证据。</p>
+        </div>
+        <span class="label">交付闭环</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>检查项</th>
+              <th>检查内容</th>
+              <th>客户可理解的价值</th>
+              <th>结果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>页面发布检查</strong></td>
+              <td>首页、产品页、方案页、案例页、FAQ 页是否生成并可访问。</td>
+              <td>确保新增内容真实上线，而不是只存在后台草稿中。</td>
+              <td><span class="pill good">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>字段覆盖检查</strong></td>
+              <td>企业、产品、案例、资质、FAQ 字段是否进入页面和知识库。</td>
+              <td>确保客户核心资料没有丢失，并能被页面复用。</td>
+              <td><span class="pill good">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>爬虫可读检查</strong></td>
+              <td>sitemap、robots、Title、Description、H1、alt、canonical。</td>
+              <td>提升搜索引擎和大模型爬虫发现、理解官网的效率。</td>
+              <td><span class="pill good">通过</span></td>
+            </tr>
+            <tr>
+              <td><strong>问答覆盖检查</strong></td>
+              <td>采购、选型、定制、交付、售后、维护问题是否有页面承接。</td>
+              <td>让客户在 AI 搜索里的常见问题更容易被官网内容回答。</td>
+              <td><span class="pill warn">持续补充</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">08 / 效果与证据</p>
+          <h2>用分数、覆盖率、抓取日志证明优化不是主观描述</h2>
+          <p>如果暂时没有真实外部引用数据，也可以先展示内部评分、页面覆盖、AI Bot 抓取和问答测试结果。</p>
+        </div>
+        <span class="label">可量化</span>
+      </div>
+      <div class="evidence-grid">
+        <article class="score-panel">
+          <div class="score-ring"><strong>82</strong></div>
+          <p>当前全站 GEO 综合分。评分维度包括页面可抓取性、实体清晰度、内容证据、FAQ 覆盖、结构化字段和页面更新频率。</p>
+        </article>
+        <div class="evidence-list">
+          <div><span>页面覆盖</span><b>8 个核心页面已纳入 GEO 评分</b><small>覆盖首页、产品、方案、案例、FAQ</small></div>
+          <div><span>字段覆盖</span><b>42 项知识库字段进入页面上下文</b><small>企业、产品、案例、资质、问答</small></div>
+          <div><span>抓取信号</span><b>近 7 天识别 AI Bot 抓取 186 次</b><small>GPTBot、ClaudeBot、PerplexityBot 等</small></div>
+          <div><span>问答测试</span><b>12 个采购问题已有页面承接</b><small>选型、报价、定制、交付、售后</small></div>
+          <div><span>技术文件</span><b>6 类 AI 可读文件和结构化标记已准备</b><small>llms、context、sitemap、robots、schema</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">09 / 后续迭代计划</p>
+          <h2>最后给客户一个继续投入的理由</h2>
+          <p>GEO 不是一次性装修，而是持续让官网被 AI 更好理解的内容运营过程。</p>
+        </div>
+        <span class="label">下一阶段</span>
+      </div>
+      <ul class="next-list">
+        <li>每周扫描 GEO 分数变化，按低分页面生成优化任务。</li>
+        <li>持续补充客户案例、产品参数、行业 FAQ 和资质证据。</li>
+        <li>监控 AI Bot 抓取记录，判断哪些页面更容易进入大模型读取范围。</li>
+        <li>定期做 AI 问答抽检，查看“企业是谁、产品怎么选、是否支持定制”等问题能否被官网内容回答。</li>
+        <li>将访问分析、SEO 分析和 GEO 分析合并成月度增长复盘，形成持续优化闭环。</li>
+      </ul>
+    </section>
+
+    <div class="footer-note">
+      <strong>使用建议：</strong>正式交付给客户时，可以把本报告中的示例数字替换为真实项目数据，并在每个页面后附上“优化前截图 / 优化后截图 / 页面链接 / 文件路径 / 检查结果”。这样客户既能看到专业逻辑，也能看到实际工作量。
+      <p class="print-tip">本文件为静态 HTML，可直接浏览器打开，也可以打印或导出 PDF。</p>
+    </div>
+  </main>
+</body>
+</html>

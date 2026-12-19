@@ -1,0 +1,2103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEO 分析页面重设计</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --paper: #ffffff;
+      --ink: #142033;
+      --muted: #64748b;
+      --line: #dce5f1;
+      --soft: #edf3fa;
+      --blue: #2563eb;
+      --cyan: #0786a8;
+      --green: #07875d;
+      --amber: #b7791f;
+      --red: #c2413b;
+      --violet: #6554c0;
+      --shadow: 0 16px 38px rgba(24, 42, 69, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    button, input, select { font: inherit; }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .page {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .app-frame {
+      min-height: 920px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .app-top {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      min-height: 66px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .brand i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: #fff;
+      background: #173a85;
+      font-style: normal;
+    }
+
+    .brand span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-nav {
+      display: inline-flex;
+      justify-self: center;
+      gap: 4px;
+      min-width: 0;
+      padding: 5px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f0f4f8;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .top-nav span {
+      min-width: 86px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #46566e;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .top-nav .active {
+      color: var(--blue);
+      background: #fff;
+      box-shadow: 0 7px 14px rgba(24, 42, 69, .08);
+    }
+
+    .account {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #506079;
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      min-height: calc(100vh - 112px);
+      background: #f7f9fc;
+    }
+
+    .side {
+      padding: 16px 12px;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, .76);
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .side-nav a {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 9px;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #536179;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .side-nav a.active {
+      color: var(--blue);
+      border-color: rgba(37, 99, 235, .18);
+      background: #edf4ff;
+    }
+
+    .site-mini {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .site-mini span,
+    .site-mini small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .site-mini b {
+      display: block;
+      margin: 6px 0 3px;
+      font-size: 14px;
+    }
+
+    main {
+      min-width: 0;
+      padding: 18px;
+    }
+
+    .page-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.18;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .page-head p:last-child {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, .15);
+    }
+
+    .btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .scope-note {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid #cfe0f5;
+      border-radius: 8px;
+      background: #f6faff;
+    }
+
+    .scope-note i {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #e6f0ff;
+      font-style: normal;
+      font-weight: 950;
+    }
+
+    .scope-note b,
+    .scope-note span {
+      display: block;
+      min-width: 0;
+    }
+
+    .scope-note span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .second-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+
+    .second-tabs::-webkit-scrollbar { display: none; }
+
+    .second-tabs button {
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      background: transparent;
+      color: #44536b;
+      font-size: 13px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .second-tabs .active {
+      color: var(--blue);
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(24, 42, 69, .08);
+    }
+
+    .third-tabs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      overflow-x: auto;
+      margin: -2px 0 12px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      scrollbar-width: none;
+    }
+
+    .third-tabs::-webkit-scrollbar { display: none; }
+
+    .third-tabs button {
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: transparent;
+      color: #44536b;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .third-tabs button.active {
+      color: var(--blue);
+      background: #edf4ff;
+    }
+
+    .geo-view { display: none; }
+    .geo-view.active { display: block; }
+
+    .filter-panel {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(24, 42, 69, .05);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .filter-row > span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .filter-row button,
+    .filter-row label,
+    .filter-row select {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .filter-row button {
+      padding: 0 11px;
+    }
+
+    .filter-row button.active {
+      color: var(--blue);
+      border-color: rgba(37, 99, 235, .25);
+      background: #eef5ff;
+    }
+
+    .filter-row label {
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    .filter-row input {
+      width: 132px;
+      height: 28px;
+      border: 0;
+      color: #344054;
+      background: transparent;
+      font-size: 12px;
+    }
+
+    .filter-row select {
+      padding: 0 28px 0 10px;
+    }
+
+    .filter-spacer {
+      flex: 1 1 auto;
+      min-width: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi,
+    .panel,
+    .design-section,
+    .explain-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(24, 42, 69, .05);
+    }
+
+    .kpi {
+      min-height: 112px;
+      padding: 13px;
+      border-top: 3px solid var(--blue);
+    }
+
+    .kpi.good { border-top-color: var(--green); }
+    .kpi.warn { border-top-color: var(--amber); }
+    .kpi.risk { border-top-color: var(--red); }
+    .kpi.bot { border-top-color: var(--violet); }
+
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .kpi strong {
+      display: block;
+      margin: 14px 0 7px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .kpi small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .trend {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #e8f6ef;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .trend.down {
+      color: var(--red);
+      background: #fdeceb;
+    }
+
+    .trend.flat {
+      color: #536179;
+      background: var(--soft);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(330px, .8fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .panel-head span {
+      display: block;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .panel-head h2 {
+      margin-top: 3px;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .panel-head p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .select {
+      min-height: 34px;
+      padding: 0 30px 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #39485f;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .score-layout {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .meter {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 263deg, #e7edf5 0);
+    }
+
+    .meter:after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .meter strong,
+    .meter span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      text-align: center;
+    }
+
+    .meter strong {
+      font-size: 40px;
+      line-height: 1;
+    }
+
+    .meter span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 48px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rule:last-child { border-bottom: 0; }
+
+    .rule b,
+    .rule small {
+      display: block;
+    }
+
+    .rule b {
+      font-size: 13px;
+    }
+
+    .rule small {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bar {
+      height: 8px;
+      margin-top: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e7edf5;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    .bar .good { background: var(--green); }
+    .bar .warn { background: var(--amber); }
+    .bar .risk { background: var(--red); }
+    .bar .violet { background: var(--violet); }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      min-height: 28px;
+      border-radius: 8px;
+      color: var(--green);
+      background: #e8f6ef;
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 950;
+    }
+
+    .score-pill.warn {
+      color: var(--amber);
+      background: #fff3d8;
+    }
+
+    .score-pill.risk {
+      color: var(--red);
+      background: #fdeceb;
+    }
+
+    .score-pill.flat {
+      color: #536179;
+      background: var(--soft);
+    }
+
+    .decision-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 62px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .decision i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #e8f0ff;
+      font-style: normal;
+      font-weight: 950;
+    }
+
+    .decision.warn i {
+      color: var(--amber);
+      background: #fff3d8;
+    }
+
+    .decision.risk i {
+      color: var(--red);
+      background: #fdeceb;
+    }
+
+    .decision b,
+    .decision span {
+      display: block;
+    }
+
+    .decision span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      color: #3b4d66;
+      background: var(--soft);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .tag.good { color: var(--green); background: #e8f6ef; }
+    .tag.warn { color: var(--amber); background: #fff3d8; }
+    .tag.risk { color: var(--red); background: #fdeceb; }
+    .tag.bot { color: var(--violet); background: #eeeafd; }
+
+    .table-panel {
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 12px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    td b,
+    td span,
+    td small {
+      display: block;
+    }
+
+    td span,
+    td small {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .page-link {
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      padding: 0;
+      font-weight: 900;
+    }
+
+    .mini-bars {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 34px);
+      gap: 4px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mini-bars i {
+      display: block;
+      height: 6px;
+      border-radius: 999px;
+      background: #dfe7f2;
+    }
+
+    .mini-bars i:last-child {
+      background: var(--green);
+    }
+
+    .action-chip {
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid #cbd9ee;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .page-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .page-tabs::-webkit-scrollbar { display: none; }
+
+    .page-tabs button {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #44536b;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .page-tabs button.active {
+      color: var(--blue);
+      border-color: rgba(37, 99, 235, .28);
+      background: #edf4ff;
+    }
+
+    .page-score-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .page-eval-card {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .page-eval-card p {
+      color: #3d4d63;
+      font-size: 13px;
+    }
+
+    .page-action-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .mini-kpi span,
+    .mini-kpi b,
+    .mini-kpi small {
+      display: block;
+    }
+
+    .mini-kpi span,
+    .mini-kpi small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mini-kpi b {
+      margin: 5px 0 3px;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .score-chart {
+      min-height: 252px;
+    }
+
+    .score-chart svg {
+      display: block;
+      width: 100%;
+      height: 230px;
+    }
+
+    .chart-grid {
+      stroke: #e7edf5;
+      stroke-width: 1;
+    }
+
+    .chart-area {
+      fill: rgba(37, 99, 235, .1);
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-line.compare {
+      stroke: var(--amber);
+      stroke-width: 3;
+      opacity: .78;
+    }
+
+    .chart-dot {
+      fill: #fff;
+      stroke: var(--blue);
+      stroke-width: 3;
+    }
+
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dimension-card {
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .dimension-card b,
+    .dimension-card span {
+      display: block;
+    }
+
+    .dimension-card b {
+      margin: 8px 0 5px;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .dimension-card span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .timeline-table {
+      margin-bottom: 12px;
+    }
+
+    .selected-page {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .small-meter {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: conic-gradient(var(--amber) 238deg, #e7edf5 0);
+    }
+
+    .small-meter div {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .small-meter strong {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .small-meter span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .gap-list,
+    .task-list,
+    .bot-list,
+    .log-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .gap,
+    .task,
+    .bot-row,
+    .log-row {
+      display: grid;
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .gap {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .gap b,
+    .gap span,
+    .task b,
+    .task span,
+    .bot-row b,
+    .bot-row span,
+    .log-row b,
+    .log-row span {
+      display: block;
+    }
+
+    .gap span,
+    .task span,
+    .bot-row span,
+    .log-row span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .task {
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .task i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #e8f0ff;
+      font-style: normal;
+      font-weight: 950;
+    }
+
+    .crawler-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .crawler-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bot-page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .compact-table table {
+      min-width: 760px;
+    }
+
+    .bot-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 188px;
+      padding: 10px 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day {
+      display: grid;
+      align-items: end;
+      gap: 7px;
+      height: 100%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .day i {
+      display: block;
+      min-height: 16px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--violet), var(--blue));
+    }
+
+    .bot-row {
+      grid-template-columns: minmax(0, 1fr) 62px 96px;
+      align-items: center;
+    }
+
+    .bot-row strong {
+      justify-self: end;
+      font-size: 18px;
+    }
+
+    .bot-row small {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .log-row {
+      grid-template-columns: minmax(0, 1fr) 110px 88px;
+      align-items: center;
+    }
+
+    .log-row small {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .model {
+      min-height: 112px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .model b,
+    .model span,
+    .model strong {
+      display: block;
+    }
+
+    .model strong {
+      margin: 9px 0 5px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .model span {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .design {
+      margin-top: 18px;
+      padding-bottom: 30px;
+    }
+
+    .design-head {
+      max-width: 920px;
+      margin: 0 0 14px;
+    }
+
+    .design-head h2 {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .design-head p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .design-section {
+      margin-top: 12px;
+      padding: 18px;
+    }
+
+    .design-section h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .design-section p {
+      color: #3d4d63;
+      font-size: 14px;
+    }
+
+    .explain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .explain-card {
+      padding: 14px;
+      box-shadow: none;
+    }
+
+    .explain-card b,
+    .explain-card span {
+      display: block;
+    }
+
+    .explain-card span {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .flow div {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .flow b,
+    .flow span {
+      display: block;
+    }
+
+    .flow span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .threshold {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .threshold div {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .threshold strong,
+    .threshold span {
+      display: block;
+    }
+
+    .threshold span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .fields code {
+      display: block;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 1fr; }
+      .side { display: none; }
+      .grid-main,
+      .detail-grid,
+      .crawler-grid,
+      .page-score-grid,
+      .bot-page-grid {
+        grid-template-columns: 1fr;
+      }
+      .dimension-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .page { padding: 10px; }
+      .app-top {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+      .top-nav {
+        justify-self: start;
+        width: 100%;
+        max-width: 100%;
+      }
+      .account { justify-self: start; }
+      .page-head {
+        grid-template-columns: 1fr;
+      }
+      .page-head > div {
+        min-width: 0;
+      }
+      .actions {
+        justify-content: flex-start;
+      }
+      .kpi-grid,
+      .crawler-kpis,
+      .score-layout,
+      .selected-page,
+      .page-eval-card,
+      .explain-grid,
+      .threshold,
+      .fields {
+        grid-template-columns: 1fr;
+      }
+      .mini-kpis,
+      .dimension-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-row input {
+        width: 118px;
+      }
+      .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bot-chart { height: 150px; }
+      h1 { font-size: 23px; }
+    }
+
+    @media (max-width: 560px) {
+      main { padding: 12px; }
+      .kpi strong { font-size: 25px; }
+      .meter {
+        width: 150px;
+        height: 150px;
+      }
+      .model-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+      .decision,
+      .task,
+      .bot-row,
+      .log-row,
+      .gap {
+        grid-template-columns: 1fr;
+      }
+      .bot-row strong,
+      .bot-row small,
+      .log-row small {
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3"/><path d="M8 11h.01"/><path d="M16 11h.01"/><path d="M9 15h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  </svg>
+
+  <div class="page">
+    <section class="app-frame" aria-label="GEO 分析页面原型">
+      <header class="app-top">
+        <div class="brand"><i>G</i><span>360智网后台</span></div>
+        <nav class="top-nav" aria-label="主导航">
+          <span>页面管理</span>
+          <span>企业知识库</span>
+          <span class="active">数据分析</span>
+          <span>发布与域名</span>
+        </nav>
+        <button class="account" type="button"><svg><use href="#i-clock"/></svg>智能制造企业官网</button>
+      </header>
+
+      <div class="workspace">
+        <aside class="side">
+          <nav class="side-nav" aria-label="数据分析菜单">
+            <a href="#"><svg><use href="#i-chart"/></svg><span>访问统计</span></a>
+            <a class="active" href="#"><svg><use href="#i-bot"/></svg><span>GEO 分析</span></a>
+            <a href="#"><svg><use href="#i-file"/></svg><span>SEO 统计</span></a>
+            <a href="#"><svg><use href="#i-alert"/></svg><span>问题中心</span></a>
+          </nav>
+          <div class="site-mini">
+            <span>当前站点</span>
+            <b>www.zhizao-demo.cn</b>
+            <small>最近评分：2026-05-28 10:12</small>
+          </div>
+        </aside>
+
+        <main>
+          <header class="page-head">
+            <div>
+              <p class="eyebrow">数据分析 / GEO 分析</p>
+              <h1>用可解释分数判断官网是否适合被 AI 搜索理解</h1>
+              <p>当前版本只展示两类可验证信息：官网 GEO 评分与 AI Bot 抓取日志。</p>
+            </div>
+            <div class="actions">
+              <button class="btn" type="button"><svg><use href="#i-refresh"/></svg>重新评分</button>
+              <button class="btn" type="button"><svg><use href="#i-file"/></svg>导出报告</button>
+              <button class="btn primary" type="button"><svg><use href="#i-edit"/></svg>去优化</button>
+            </div>
+          </header>
+
+          <div class="scope-note">
+            <i>G</i>
+            <div>
+              <b>不要把“AI Bot 抓取”理解成“已经被 AI 推荐”</b>
+              <span>抓取日志只能证明 AI 搜索相关爬虫访问过页面；核心判断仍然放在页面内容、知识覆盖和结构化程度的评分上。</span>
+            </div>
+          </div>
+
+          <nav class="second-tabs" aria-label="数据分析二级导航">
+            <button type="button">访问统计</button>
+            <button class="active" type="button">GEO 分析</button>
+            <button type="button">SEO 统计</button>
+          </nav>
+
+          <nav class="third-tabs" aria-label="GEO 分析三级导航">
+            <button class="active" data-geo-tab="overview" type="button">概览</button>
+            <button data-geo-tab="pages" type="button">页面分析</button>
+            <button data-geo-tab="crawler" type="button">抓取分析</button>
+          </nav>
+
+          <section class="geo-view active" data-geo-view="overview">
+            <section class="kpi-grid" aria-label="GEO 核心指标">
+              <article class="kpi warn">
+                <div class="kpi-head"><span>全站 GEO 得分</span><i class="trend">+11 分</i></div>
+                <strong>73</strong>
+                <small>低于 85，建议继续优化页面内容</small>
+              </article>
+              <article class="kpi risk">
+                <div class="kpi-head"><span>低分页面</span><i class="trend down">需处理</i></div>
+                <strong>5</strong>
+                <small>低于 70 分，优先进入优化队列</small>
+              </article>
+              <article class="kpi bot">
+                <div class="kpi-head"><span>AI Bot 抓取</span><i class="trend">+21%</i></div>
+                <strong>186</strong>
+                <small>近 7 天识别到的爬虫访问次数</small>
+              </article>
+              <article class="kpi good">
+                <div class="kpi-head"><span>最近抓取</span><i class="trend flat">日志</i></div>
+                <strong>09:41</strong>
+                <small>2026-05-28 /products 被访问</small>
+              </article>
+            </section>
+
+            <section class="grid-main">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>评分模型</span>
+                    <h2>全站 GEO 评分拆解</h2>
+                    <p>评分规则尚未最终定稿，页面先按可配置权重展示。</p>
+                  </div>
+                  <select class="select" aria-label="评分周期">
+                    <option>本次扫描</option>
+                    <option>上次扫描</option>
+                    <option>近 30 天均值</option>
+                  </select>
+                </div>
+                <div class="score-layout">
+                  <div class="meter"><div><strong>73</strong><span>全站得分</span></div></div>
+                  <div class="rule-list">
+                    <div class="rule">
+                      <div><b>内容与知识完整性 25%</b><small>产品、案例、资质、交付、售后等信息是否足够回答用户问题</small><div class="bar"><i class="warn" style="width: 68%"></i></div></div>
+                      <em class="score-pill warn">17</em>
+                    </div>
+                    <div class="rule">
+                      <div><b>问答覆盖 20%</b><small>是否覆盖采购、选型、价格、周期、服务范围等高频问法</small><div class="bar"><i class="risk" style="width: 57%"></i></div></div>
+                      <em class="score-pill risk">11</em>
+                    </div>
+                    <div class="rule">
+                      <div><b>品牌实体一致性 20%</b><small>企业名、业务名、行业名、地区与能力描述是否稳定一致</small><div class="bar"><i class="good" style="width: 82%"></i></div></div>
+                      <em class="score-pill">16</em>
+                    </div>
+                    <div class="rule">
+                      <div><b>页面可抓取性 20%</b><small>SSR、TDK、robots、正文可读性、核心模块是否可被抓取</small><div class="bar"><i class="good" style="width: 86%"></i></div></div>
+                      <em class="score-pill">17</em>
+                    </div>
+                    <div class="rule">
+                      <div><b>结构化与可信证据 15%</b><small>FAQ、Schema、参数表、案例、证书、客户证据是否完整</small><div class="bar"><i class="warn" style="width: 78%"></i></div></div>
+                      <em class="score-pill warn">12</em>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>优化判断</span>
+                    <h2>这次应该引导用户做什么</h2>
+                  </div>
+                  <button class="btn icon-only" title="刷新建议" type="button"><svg><use href="#i-refresh"/></svg></button>
+                </div>
+                <div class="decision-list">
+                  <div class="decision risk">
+                    <i>1</i>
+                    <div><b>先补企业知识库</b><span>FAQ、案例和产品参数不足，是当前扣分主因。</span></div>
+                    <span class="tag risk">P0</span>
+                  </div>
+                  <div class="decision warn">
+                    <i>2</i>
+                    <div><b>重写解决方案页</b><span>/solutions 得分 66，缺少场景问题和落地证据。</span></div>
+                    <span class="tag warn">P1</span>
+                  </div>
+                  <div class="decision">
+                    <i>3</i>
+                    <div><b>发布 FAQ 页面</b><span>FAQ 未发布，导致问答覆盖分长期偏低。</span></div>
+                    <span class="tag">P1</span>
+                  </div>
+                  <div class="decision">
+                    <i>4</i>
+                    <div><b>复查 AI Bot 最近访问页</b><span>Bot 主要抓首页和产品页，低分页抓取偏少。</span></div>
+                    <span class="tag bot">辅助</span>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel table-panel">
+              <div class="panel-head">
+                <div>
+                  <span>页面级诊断</span>
+                  <h2>每个页面的分数、短板和下一步动作</h2>
+                </div>
+                <button class="btn" type="button"><svg><use href="#i-upload"/></svg>上传资料</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>页面</th>
+                    <th>GEO 分</th>
+                    <th>优化前 / 后</th>
+                    <th>主要短板</th>
+                    <th>AI Bot 抓取</th>
+                    <th>最近抓取</th>
+                    <th>建议动作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><button class="page-link" type="button">首页</button><span>/</span></td>
+                    <td><em class="score-pill">88</em></td>
+                    <td><span class="mini-bars"><i style="width:74%"></i><i style="width:88%"></i></span></td>
+                    <td>案例证据还可补充</td>
+                    <td>74 次</td>
+                    <td><b>今天 09:12</b><small>GPTBot</small></td>
+                    <td><button class="action-chip" type="button">补案例摘要</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="page-link" type="button">产品服务</button><span>/products</span></td>
+                    <td><em class="score-pill warn">74</em></td>
+                    <td><span class="mini-bars"><i style="width:58%"></i><i style="width:74%"></i></span></td>
+                    <td>缺参数表、缺采购 FAQ</td>
+                    <td>52 次</td>
+                    <td><b>今天 09:41</b><small>ClaudeBot</small></td>
+                    <td><button class="action-chip" type="button">补产品资料</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="page-link" type="button">解决方案</button><span>/solutions</span></td>
+                    <td><em class="score-pill warn">66</em></td>
+                    <td><span class="mini-bars"><i style="width:49%"></i><i style="width:66%"></i></span></td>
+                    <td>场景问题覆盖不足</td>
+                    <td>18 次</td>
+                    <td><b>昨天 22:08</b><small>PerplexityBot</small></td>
+                    <td><button class="action-chip" type="button">重写内容</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="page-link" type="button">客户案例</button><span>/cases</span></td>
+                    <td><em class="score-pill warn">69</em></td>
+                    <td><span class="mini-bars"><i style="width:44%"></i><i style="width:69%"></i></span></td>
+                    <td>案例行业、结果数据不清晰</td>
+                    <td>12 次</td>
+                    <td><b>昨天 18:34</b><small>GPTBot</small></td>
+                    <td><button class="action-chip" type="button">上传案例</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="page-link" type="button">FAQ</button><span>未发布</span></td>
+                    <td><em class="score-pill risk">38</em></td>
+                    <td><span class="mini-bars"><i style="width:0%"></i><i style="width:38%"></i></span></td>
+                    <td>页面未发布，无法承接问答</td>
+                    <td>0 次</td>
+                    <td><b>无记录</b><small>未抓取</small></td>
+                    <td><button class="action-chip" type="button">生成 FAQ</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="crawler-grid">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>AI Bot 访问</span>
+                    <h2>近 7 天抓取趋势</h2>
+                    <p>来自服务器访问日志和 User-Agent 识别。</p>
+                  </div>
+                </div>
+                <div class="bot-chart" aria-label="AI Bot 近 7 天抓取趋势">
+                  <div class="day"><i style="height: 38%"></i><span>05/22</span></div>
+                  <div class="day"><i style="height: 42%"></i><span>05/23</span></div>
+                  <div class="day"><i style="height: 58%"></i><span>05/24</span></div>
+                  <div class="day"><i style="height: 46%"></i><span>05/25</span></div>
+                  <div class="day"><i style="height: 70%"></i><span>05/26</span></div>
+                  <div class="day"><i style="height: 64%"></i><span>05/27</span></div>
+                  <div class="day"><i style="height: 82%"></i><span>05/28</span></div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>爬虫明细</span>
+                    <h2>谁抓了哪些页面</h2>
+                  </div>
+                  <span class="tag bot">辅助信号</span>
+                </div>
+                <div class="bot-list">
+                  <div class="bot-row"><div><b>GPTBot</b><span>首页、产品服务、客户案例</span></div><strong>68</strong><small>今天 09:12</small></div>
+                  <div class="bot-row"><div><b>ClaudeBot</b><span>产品服务、关于我们</span></div><strong>42</strong><small>今天 09:41</small></div>
+                  <div class="bot-row"><div><b>PerplexityBot</b><span>首页、解决方案</span></div><strong>31</strong><small>昨天 22:08</small></div>
+                  <div class="bot-row"><div><b>其他 AI Bot</b><span>新闻资讯、产品服务</span></div><strong>45</strong><small>近 7 天</small></div>
+                </div>
+              </article>
+            </section>
+          </section>
+
+          <section class="geo-view" data-geo-view="pages">
+            <nav class="page-tabs" aria-label="页面切换">
+              <button class="active" type="button">解决方案</button>
+              <button type="button">首页</button>
+              <button type="button">产品服务</button>
+              <button type="button">客户案例</button>
+              <button type="button">FAQ</button>
+            </nav>
+
+            <section class="filter-panel" aria-label="页面分析筛选">
+              <div class="filter-row">
+                <span>时间</span>
+                <button class="active" type="button">最近7天</button>
+                <button type="button">最近30天</button>
+                <button type="button">自定义</button>
+                <label><input type="date" value="2026-05-22" /> 至 <input type="date" value="2026-05-28" /></label>
+                <span class="filter-spacer"></span>
+                <span>粒度</span>
+                <button class="active" type="button">按日</button>
+                <button type="button">按周</button>
+              </div>
+              <div class="filter-row">
+                <span>页面</span>
+                <select aria-label="页面选择"><option>解决方案 /solutions</option><option>首页 /</option><option>产品服务 /products</option><option>客户案例 /cases</option></select>
+                <span>状态</span>
+                <button class="active" type="button">全部</button>
+                <button type="button">低分</button>
+                <button type="button">已优化</button>
+              </div>
+            </section>
+
+            <section class="page-score-grid">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>页面总体评价</span>
+                    <h2>解决方案页 /solutions</h2>
+                  </div>
+                  <span class="tag warn">低于 70</span>
+                </div>
+                <div class="page-eval-card">
+                  <div class="small-meter"><div><strong>66</strong><span>GEO 分</span></div></div>
+                  <div>
+                    <p>页面能够被抓取，但内容更像宣传文案，缺少能被 AI 直接组织成答案的场景、问题和证据。</p>
+                    <div class="page-action-strip">
+                      <button class="btn primary" type="button"><svg><use href="#i-edit"/></svg>优化本页</button>
+                      <button class="btn" type="button"><svg><use href="#i-upload"/></svg>补充资料</button>
+                      <button class="btn" type="button"><svg><use href="#i-refresh"/></svg>重新评分</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="mini-kpis">
+                  <div class="mini-kpi"><span>优化前</span><b>49</b><small>2026-05-22</small></div>
+                  <div class="mini-kpi"><span>当前分</span><b>66</b><small>提升 17 分</small></div>
+                  <div class="mini-kpi"><span>目标分</span><b>85</b><small>仍差 19 分</small></div>
+                </div>
+              </article>
+
+              <article class="panel score-chart">
+                <div class="panel-head">
+                  <div>
+                    <span>评分波动</span>
+                    <h2>每日 GEO 得分趋势</h2>
+                  </div>
+                  <span class="tag">按日</span>
+                </div>
+                <svg viewBox="0 0 640 230" role="img" aria-label="解决方案页每日 GEO 得分趋势">
+                  <path class="chart-grid" d="M24 34H620M24 82H620M24 130H620M24 178H620" />
+                  <path class="chart-area" d="M24 176C72 164 96 170 128 152C172 128 202 142 238 118C278 92 314 118 356 96C402 72 442 86 482 70C536 48 578 62 620 38V210H24Z" />
+                  <path class="chart-line compare" d="M24 186C88 176 116 178 168 158C220 146 254 150 304 138C360 124 396 128 448 116C510 104 560 98 620 92" />
+                  <path class="chart-line" d="M24 176C72 164 96 170 128 152C172 128 202 142 238 118C278 92 314 118 356 96C402 72 442 86 482 70C536 48 578 62 620 38" />
+                  <circle class="chart-dot" cx="24" cy="176" r="5" /><circle class="chart-dot" cx="128" cy="152" r="5" /><circle class="chart-dot" cx="238" cy="118" r="5" /><circle class="chart-dot" cx="356" cy="96" r="5" /><circle class="chart-dot" cx="482" cy="70" r="5" /><circle class="chart-dot" cx="620" cy="38" r="5" />
+                  <text x="24" y="224" fill="#64748b" font-size="12">05/22</text><text x="116" y="224" fill="#64748b" font-size="12">05/23</text><text x="226" y="224" fill="#64748b" font-size="12">05/24</text><text x="344" y="224" fill="#64748b" font-size="12">05/26</text><text x="470" y="224" fill="#64748b" font-size="12">05/27</text><text x="588" y="224" fill="#64748b" font-size="12">05/28</text>
+                </svg>
+              </article>
+            </section>
+
+            <section class="dimension-grid" aria-label="页面维度得分">
+              <div class="dimension-card"><span>内容与知识</span><b>17 / 25</b><div class="bar"><i class="warn" style="width:68%"></i></div></div>
+              <div class="dimension-card"><span>问答覆盖</span><b>11 / 20</b><div class="bar"><i class="risk" style="width:55%"></i></div></div>
+              <div class="dimension-card"><span>实体一致性</span><b>16 / 20</b><div class="bar"><i class="good" style="width:80%"></i></div></div>
+              <div class="dimension-card"><span>可抓取性</span><b>15 / 20</b><div class="bar"><i class="good" style="width:75%"></i></div></div>
+              <div class="dimension-card"><span>结构化证据</span><b>7 / 15</b><div class="bar"><i class="risk" style="width:47%"></i></div></div>
+            </section>
+
+            <section class="detail-grid">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>选中页面</span>
+                    <h2>解决方案页诊断</h2>
+                  </div>
+                  <span class="tag warn">本页问题</span>
+                </div>
+                <div class="gap-list">
+                  <div class="gap"><div><b>场景词覆盖不足</b><span>缺“产线改造、质检自动化、设备互联”等具体场景问法。</span></div><span class="tag risk">扣 8 分</span></div>
+                  <div class="gap"><div><b>交付信息不足</b><span>缺实施周期、交付流程、售后边界。</span></div><span class="tag warn">扣 6 分</span></div>
+                  <div class="gap"><div><b>可信证据不足</b><span>缺真实案例、效果数据、服务区域。</span></div><span class="tag warn">扣 5 分</span></div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>动作闭环</span>
+                    <h2>低分后的优化路径</h2>
+                  </div>
+                  <button class="btn primary" type="button">创建优化任务</button>
+                </div>
+                <div class="task-list">
+                  <div class="task">
+                    <i><svg><use href="#i-upload"/></svg></i>
+                    <div><b>上传案例与方案资料</b><span>补充客户行业、实施前后指标、交付周期，进入企业知识库。</span></div>
+                    <span class="tag risk">最优先</span>
+                  </div>
+                  <div class="task">
+                    <i><svg><use href="#i-edit"/></svg></i>
+                    <div><b>生成场景化 FAQ</b><span>围绕采购、实施、售后、设备兼容性生成 12 个问答块。</span></div>
+                    <span class="tag warn">内容</span>
+                  </div>
+                  <div class="task">
+                    <i><svg><use href="#i-file"/></svg></i>
+                    <div><b>补结构化摘要</b><span>给页面添加可抓取摘要、FAQ Schema 和服务区域字段。</span></div>
+                    <span class="tag">结构</span>
+                  </div>
+                  <div class="task">
+                    <i><svg><use href="#i-refresh"/></svg></i>
+                    <div><b>发布后重新评分</b><span>对比优化前后得分，并记录分数变化。</span></div>
+                    <span class="tag good">复评</span>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel table-panel timeline-table">
+              <div class="panel-head">
+                <div>
+                  <span>评分明细</span>
+                  <h2>按日期倒序查看每次评分结果</h2>
+                </div>
+                <button class="btn" type="button">导出 CSV</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>总分</th>
+                    <th>内容知识</th>
+                    <th>问答覆盖</th>
+                    <th>结构化证据</th>
+                    <th>主要变化</th>
+                    <th>操作人</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>2026-05-28</b><span>10:12</span></td><td><em class="score-pill warn">66</em></td><td>17 / 25</td><td>11 / 20</td><td>7 / 15</td><td>新增 3 条场景 FAQ，仍缺案例证据</td><td>系统复评</td></tr>
+                  <tr><td><b>2026-05-27</b><span>18:30</span></td><td><em class="score-pill warn">62</em></td><td>16 / 25</td><td>10 / 20</td><td>6 / 15</td><td>补充服务区域与实施流程</td><td>李运营</td></tr>
+                  <tr><td><b>2026-05-26</b><span>11:08</span></td><td><em class="score-pill risk">58</em></td><td>14 / 25</td><td>9 / 20</td><td>6 / 15</td><td>页面发布后首次评分</td><td>系统扫描</td></tr>
+                  <tr><td><b>2026-05-24</b><span>16:42</span></td><td><em class="score-pill risk">51</em></td><td>12 / 25</td><td>8 / 20</td><td>5 / 15</td><td>内容仍偏宣传口号</td><td>系统扫描</td></tr>
+                  <tr><td><b>2026-05-22</b><span>09:20</span></td><td><em class="score-pill risk">49</em></td><td>11 / 25</td><td>7 / 20</td><td>4 / 15</td><td>缺场景、缺 FAQ、缺案例</td><td>系统扫描</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </section>
+
+          <section class="geo-view" data-geo-view="crawler">
+            <section class="filter-panel" aria-label="抓取分析筛选">
+              <div class="filter-row">
+                <span>时间</span>
+                <button type="button">今天</button>
+                <button type="button">昨天</button>
+                <button class="active" type="button">最近7天</button>
+                <button type="button">最近30天</button>
+                <label><input type="date" value="2026-05-22" /> 至 <input type="date" value="2026-05-28" /></label>
+              </div>
+              <div class="filter-row">
+                <span>爬虫</span>
+                <button class="active" type="button">全部 AI Bot</button>
+                <button type="button">GPTBot</button>
+                <button type="button">ClaudeBot</button>
+                <button type="button">PerplexityBot</button>
+                <span>页面</span>
+                <select aria-label="抓取页面"><option>全部页面</option><option>/products</option><option>/solutions</option><option>/</option></select>
+                <span>状态</span>
+                <button class="active" type="button">全部</button>
+                <button type="button">200</button>
+                <button type="button">异常</button>
+              </div>
+            </section>
+
+            <section class="crawler-kpis">
+              <article class="kpi bot"><div class="kpi-head"><span>抓取次数</span><i class="trend">+21%</i></div><strong>186</strong><small>近 7 天 AI Bot 访问</small></article>
+              <article class="kpi good"><div class="kpi-head"><span>成功抓取</span><i class="trend">稳定</i></div><strong>179</strong><small>状态码 200 的访问</small></article>
+              <article class="kpi warn"><div class="kpi-head"><span>低分页抓取</span><i class="trend flat">关注</i></div><strong>30</strong><small>/solutions 与 /cases</small></article>
+              <article class="kpi risk"><div class="kpi-head"><span>未抓取页面</span><i class="trend down">需处理</i></div><strong>FAQ</strong><small>页面未发布，无日志</small></article>
+            </section>
+
+            <section class="crawler-grid">
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>AI Bot 访问</span>
+                    <h2>近 7 天抓取趋势</h2>
+                    <p>用于观察 AI 搜索爬虫是否持续访问官网。</p>
+                  </div>
+                </div>
+                <div class="bot-chart" aria-label="AI Bot 近 7 天抓取趋势">
+                  <div class="day"><i style="height: 38%"></i><span>05/22</span></div>
+                  <div class="day"><i style="height: 42%"></i><span>05/23</span></div>
+                  <div class="day"><i style="height: 58%"></i><span>05/24</span></div>
+                  <div class="day"><i style="height: 46%"></i><span>05/25</span></div>
+                  <div class="day"><i style="height: 70%"></i><span>05/26</span></div>
+                  <div class="day"><i style="height: 64%"></i><span>05/27</span></div>
+                  <div class="day"><i style="height: 82%"></i><span>05/28</span></div>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <span>爬虫明细</span>
+                    <h2>Bot 类型与最近访问</h2>
+                  </div>
+                  <span class="tag bot">按访问次数</span>
+                </div>
+                <div class="bot-list">
+                  <div class="bot-row"><div><b>GPTBot</b><span>首页、产品服务、客户案例</span></div><strong>68</strong><small>今天 09:12</small></div>
+                  <div class="bot-row"><div><b>ClaudeBot</b><span>产品服务、关于我们</span></div><strong>42</strong><small>今天 09:41</small></div>
+                  <div class="bot-row"><div><b>PerplexityBot</b><span>首页、解决方案</span></div><strong>31</strong><small>昨天 22:08</small></div>
+                  <div class="bot-row"><div><b>其他 AI Bot</b><span>新闻资讯、产品服务</span></div><strong>45</strong><small>近 7 天</small></div>
+                </div>
+              </article>
+            </section>
+
+            <section class="bot-page-grid">
+              <article class="panel compact-table table-panel">
+                <div class="panel-head"><div><span>页面分布</span><h2>哪些页面被抓得最多</h2></div></div>
+                <table>
+                  <thead><tr><th>页面</th><th>抓取次数</th><th>最近抓取</th><th>GEO 分</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>首页</b><span>/</span></td><td>74</td><td>05-28 09:12</td><td><em class="score-pill">88</em></td></tr>
+                    <tr><td><b>产品服务</b><span>/products</span></td><td>52</td><td>05-28 09:41</td><td><em class="score-pill warn">74</em></td></tr>
+                    <tr><td><b>解决方案</b><span>/solutions</span></td><td>18</td><td>05-27 22:08</td><td><em class="score-pill warn">66</em></td></tr>
+                    <tr><td><b>客户案例</b><span>/cases</span></td><td>12</td><td>05-27 18:34</td><td><em class="score-pill warn">69</em></td></tr>
+                  </tbody>
+                </table>
+              </article>
+
+              <article class="panel compact-table table-panel">
+                <div class="panel-head"><div><span>状态分布</span><h2>抓取是否正常</h2></div></div>
+                <table>
+                  <thead><tr><th>状态</th><th>次数</th><th>占比</th><th>说明</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="tag good">200</span></td><td>179</td><td>96.2%</td><td>正常抓取</td></tr>
+                    <tr><td><span class="tag warn">304</span></td><td>5</td><td>2.7%</td><td>缓存命中</td></tr>
+                    <tr><td><span class="tag risk">404</span></td><td>2</td><td>1.1%</td><td>历史链接失效</td></tr>
+                  </tbody>
+                </table>
+              </article>
+            </section>
+
+            <section class="panel table-panel">
+              <div class="panel-head">
+                <div>
+                  <span>日志证据</span>
+                  <h2>AI Bot 访问记录，按时间倒序</h2>
+                </div>
+                <button class="btn" type="button">导出日志</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>访问时间</th>
+                    <th>Bot</th>
+                    <th>页面</th>
+                    <th>状态码</th>
+                    <th>设备</th>
+                    <th>来源 IP</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>2026-05-28 09:41</b></td><td>ClaudeBot</td><td><b>/products</b><span>产品服务</span></td><td><span class="tag good">200</span></td><td>Desktop</td><td>54.***.21</td><td>产品页被抓取</td></tr>
+                  <tr><td><b>2026-05-28 09:12</b></td><td>GPTBot</td><td><b>/</b><span>首页</span></td><td><span class="tag good">200</span></td><td>Desktop</td><td>20.***.14</td><td>首页被抓取</td></tr>
+                  <tr><td><b>2026-05-27 22:08</b></td><td>PerplexityBot</td><td><b>/solutions</b><span>解决方案</span></td><td><span class="tag good">200</span></td><td>Desktop</td><td>34.***.87</td><td>低分页被抓取</td></tr>
+                  <tr><td><b>2026-05-27 18:34</b></td><td>GPTBot</td><td><b>/cases</b><span>客户案例</span></td><td><span class="tag good">200</span></td><td>Desktop</td><td>20.***.16</td><td>案例页被抓取</td></tr>
+                  <tr><td><b>2026-05-27 10:02</b></td><td>Other AI Bot</td><td><b>/news/industry</b><span>新闻资讯</span></td><td><span class="tag warn">304</span></td><td>Desktop</td><td>18.***.45</td><td>缓存命中</td></tr>
+                  <tr><td><b>2026-05-26 21:49</b></td><td>GPTBot</td><td><b>/old-faq</b><span>历史 FAQ 链接</span></td><td><span class="tag risk">404</span></td><td>Desktop</td><td>20.***.18</td><td>建议补重定向</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section class="design">
+      <div class="design-head">
+        <p class="eyebrow">设计思路</p>
+        <h2>这个 GEO 分析页应该围绕“能打分、能行动、能看爬虫证据”来做</h2>
+        <p>现在我们不能稳定统计 AI 搜索里的真实提及、排名、引用转化，所以页面不能假装自己知道这些数据。更稳的做法是把评分做成核心产品能力，把 AI Bot 抓取做成辅助证据。</p>
+      </div>
+
+      <section class="design-section">
+        <h3>一、设计前提</h3>
+        <p>当前可统计的数据只有两类：第一类是官网整体和页面级 GEO 评分；第二类是服务器日志里识别到的 AI 搜索相关爬虫访问次数、访问页面和最近访问时间。除此之外，例如“AI 回答是否引用了我”“某个平台里排第几”“具体带来多少线索”，第一版都不应该作为核心指标展示。</p>
+      </section>
+
+      <section class="design-section">
+        <h3>二、页面主线</h3>
+        <div class="flow">
+          <div><b>概览</b><span>保留总分、低分页、评分模型、优化判断和页面级诊断。</span></div>
+          <div><b>页面分析</b><span>按页面切换，看单页评价、分数波动和优化动作。</span></div>
+          <div><b>评分明细</b><span>页面分析底部按日期倒序记录每次评分结果。</span></div>
+          <div><b>抓取分析</b><span>单独看 AI Bot 抓取趋势、页面分布和状态分布。</span></div>
+          <div><b>日志证据</b><span>抓取分析底部按时间倒序展示原始访问证据。</span></div>
+        </div>
+      </section>
+
+      <section class="design-section">
+        <h3>三、模块说明</h3>
+        <div class="explain-grid">
+          <div class="explain-card"><b>概览页</b><span>解决“现在整体怎么样”。一进来只看最关键的总分、低分页、评分原因、建议动作和抓取概况。</span></div>
+          <div class="explain-card"><b>页面分析页</b><span>解决“某一个页面怎么改”。页面 Tab 放在最上面，选中页面后展示总体评价、优化入口、分数波动和历史评分表。</span></div>
+          <div class="explain-card"><b>抓取分析页</b><span>解决“AI 爬虫到底来没来”。把日志证据从概览里拿出来，支持按日期、Bot、页面和状态筛选。</span></div>
+          <div class="explain-card"><b>日期筛选</b><span>页面分析和抓取分析都沿用访问统计的时间控件，避免同一个数据模块出现两套操作语言。</span></div>
+          <div class="explain-card"><b>动作入口</b><span>放在页面分析的单页评价旁边，因为用户看到具体页面问题时最容易继续上传资料或优化内容。</span></div>
+          <div class="explain-card"><b>倒序表格</b><span>评分明细和抓取日志都按时间倒序，符合排查问题和复盘优化效果的工作习惯。</span></div>
+        </div>
+      </section>
+
+      <section class="design-section">
+        <h3>四、分数阈值建议</h3>
+        <div class="threshold">
+          <div><strong>85-100</strong><span>健康。展示保持优化、继续补案例和证据。</span></div>
+          <div><strong>70-84</strong><span>可用但不稳。提示补知识、补 FAQ、补结构化内容。</span></div>
+          <div><strong>50-69</strong><span>需要优化。进入任务队列，引导用户上传资料或改写页面。</span></div>
+          <div><strong>0-49</strong><span>严重缺口。优先检查页面是否发布、是否可抓取、是否有正文。</span></div>
+        </div>
+      </section>
+
+      <section class="design-section">
+        <h3>五、建议的数据字段</h3>
+        <p>为了后续接真实接口，页面至少需要保留这些字段。这样无论评分规则怎么变，页面结构都不用大改。</p>
+        <div class="fields">
+          <code>site_score</code>
+          <code>page_score</code>
+          <code>score_before</code>
+          <code>score_after</code>
+          <code>score_dimensions</code>
+          <code>score_history</code>
+          <code>missing_knowledge</code>
+          <code>suggested_actions</code>
+          <code>action_priority</code>
+          <code>ai_bot_hits_7d</code>
+          <code>last_ai_bot_visit_at</code>
+          <code>bot_user_agent</code>
+          <code>bot_page_url</code>
+          <code>bot_status_code</code>
+          <code>bot_visit_logs</code>
+        </div>
+      </section>
+    </section>
+  </div>
+  <script>
+    const geoTabButtons = document.querySelectorAll("[data-geo-tab]");
+    const geoViews = document.querySelectorAll("[data-geo-view]");
+
+    geoTabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.geoTab;
+        geoTabButtons.forEach((item) => item.classList.toggle("active", item === button));
+        geoViews.forEach((view) => view.classList.toggle("active", view.dataset.geoView === target));
+      });
+    });
+  </script>
+</body>
+</html>
